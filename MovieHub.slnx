@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MovieHub.Core/MovieHub.Core.csproj" />
+  <Project Path="MovieHub.Infrastructure/MovieHub.Infrastructure.csproj" />
+  <Project Path="MovieHub.Web/MovieHub.Web.csproj" />
+</Solution>
