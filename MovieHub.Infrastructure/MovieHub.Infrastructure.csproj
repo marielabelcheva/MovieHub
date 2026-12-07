@@ -15,4 +15,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Data\Entities\" />
+    <Folder Include="Data\Constants\" />
+	<Folder Include="Data\Configuration\" />
+  </ItemGroup>
+
 </Project>

@@ -10,4 +10,10 @@
     <ProjectReference Include="..\MovieHub.Infrastructure\MovieHub.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\" />
+	<Folder Include="Models\" />
+	<Folder Include="Contracts\" />
+  </ItemGroup>
+
 </Project>
