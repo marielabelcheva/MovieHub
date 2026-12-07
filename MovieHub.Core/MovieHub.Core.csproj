@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MovieHub.Infrastructure\MovieHub.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
