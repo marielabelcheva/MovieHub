@@ -7,7 +7,7 @@ using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.ImageConst
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Image
+    public class Image
     {
         [Key]
         public Guid? Id { get; set; }

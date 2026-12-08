@@ -7,7 +7,7 @@ using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.ImageConst
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Crew
+    public class Crew
     {
         [Key]
         public Guid? Id { get; set; }
@@ -20,7 +20,7 @@ namespace MovieHub.Infrastructure.Data.Entities
         public ICollection<string> Jobs { get; set; } = new HashSet<string>();
 
         [MaxLength(URLMaxLength)]
-        public string? PictureUrl { get; set; }
+        public string? ImageUrl { get; set; }
 
         public ICollection<Movies_Crew> Movies { get; set; } = new HashSet<Movies_Crew>();
     }

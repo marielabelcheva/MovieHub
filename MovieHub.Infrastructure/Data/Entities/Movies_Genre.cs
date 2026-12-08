@@ -6,7 +6,7 @@ using System.Text;
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Movies_Genre
+    public class Movies_Genre
     {
         [ForeignKey(nameof(Movie))]
         public Guid? MovieId { get; set; }

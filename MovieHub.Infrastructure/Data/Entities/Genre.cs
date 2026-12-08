@@ -6,7 +6,7 @@ using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.GenreConst
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Genre
+    public class Genre
     {
         [Key]
         public Guid? Id { get; set; }

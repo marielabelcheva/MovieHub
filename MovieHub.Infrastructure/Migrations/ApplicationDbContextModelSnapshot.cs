@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MovieHub.Web.Data;
+using MovieHub.Infrastructure.Data;
 using System;
 
 namespace MovieHub.Web.Data.Migrations

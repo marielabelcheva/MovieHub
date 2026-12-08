@@ -8,7 +8,7 @@ using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.MovieConst
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Movie
+    public class Movie
     {
         [Key]
         public Guid? Id { get; set; }

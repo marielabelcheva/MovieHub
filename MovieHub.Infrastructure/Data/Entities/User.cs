@@ -4,12 +4,21 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.ImageConstraints;
+using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.UserConstraints;
+
 
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class User : IdentityUser
+    public class User : IdentityUser
     {
+        [Required]
+        [StringLength(NameMaxLength, MinimumLength = NameMinLength)]
+        public string? FirstName { get; set; }
+
+        [Required]
+        [StringLength(NameMaxLength, MinimumLength = NameMinLength)]
+        public string? LastName { get; set; }
 
         [MaxLength(URLMaxLength)]
         public string? ProfilePictureUrl { get; set; }

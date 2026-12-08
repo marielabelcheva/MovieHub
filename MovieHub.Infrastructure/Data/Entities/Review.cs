@@ -7,7 +7,7 @@ using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.ReviewCont
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Review
+    public class Review
     {
         [Key]
         public Guid? Id { get; set; }

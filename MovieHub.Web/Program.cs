@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using MovieHub.Web.Data;
+using MovieHub.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

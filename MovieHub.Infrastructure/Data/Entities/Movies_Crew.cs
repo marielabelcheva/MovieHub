@@ -6,7 +6,7 @@ using System.Text;
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
-    internal class Movies_Crew
+    public class Movies_Crew
     {
         [ForeignKey(nameof(Movie))]
         public Guid? MovieId { get; set; }
@@ -17,5 +17,8 @@ namespace MovieHub.Infrastructure.Data.Entities
         public Guid? CrewId { get; set; }
         [Required]
         public Crew? Crew { get; set; }
+
+        [Required]
+        public string? CrewRole { get; set; }
     }
 }
