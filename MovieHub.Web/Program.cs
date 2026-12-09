@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MovieHub.Infrastructure.Data;
+using MovieHub.Infrastructure.Data.Entities;
+using MovieHub.Infrastructure.Data.Seeding;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,11 +12,44 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+builder.Services.AddDefaultIdentity<User>(options => 
+{
+    options.SignIn.RequireConfirmedAccount = false;
+    options.Password.RequiredLength = 5;
+})
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<ICsvSeeder, CrewSeeder>();
+builder.Services.AddScoped<ICsvSeeder, GenreSeeder>();
+builder.Services.AddScoped<ICsvSeeder, MovieSeeder>();
+builder.Services.AddScoped<ICsvSeeder, ImageSeeder>();
+builder.Services.AddScoped<ICsvSeeder, MovieCrewSeeder>();
+builder.Services.AddScoped<ICsvSeeder, MovieGenreSeeder>();
+
 var app = builder.Build();
+
+// Seed the database with initial data
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<ApplicationDbContext>();
+
+    // Прилага чакащи миграции преди сийдването
+    await context.Database.MigrateAsync();
+
+    // Път до папката с копираните CSV файлове
+    string dataDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "SeedFiles");
+
+    var seeders = services.GetServices<ICsvSeeder>().OrderBy(s => s.Order);
+
+    foreach (var seeder in seeders)
+    {
+        await seeder.SeedAsync(context, dataDirectory);
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -39,8 +39,9 @@ namespace MovieHub.Infrastructure.Data.Constants
             public const int ProductionCompanyMaxLength = 100;
             public const int CountryMaxLength = 70;
             public const int LanguageMaxLenth = 5;
-            public const int MinDurationInMinutes = 5;
+            public const int MinDurationInMinutes = 0;
             public const int MaxDurationInMinutes = 240;
+            public const int MaxCertificationLength = 6;
         }
 
         public static class UserConstraints

@@ -16,8 +16,6 @@ namespace MovieHub.Infrastructure.Data.Configuration
             builder.Property(movie => movie.MovieId).HasColumnName("movie_id");
             builder.Property(movie => movie.CrewId).HasColumnName("crew_id");
             builder.Property(movie => movie.CrewRole).HasColumnName("crew_role");
-
-            //builder.HasData(...);
         }
     }
 }

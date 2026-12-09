@@ -15,8 +15,6 @@ namespace MovieHub.Infrastructure.Data.Configuration
             builder.HasKey(movie => new { movie.MovieId, movie.GenreId });
             builder.Property(movie => movie.MovieId).HasColumnName("movie_id");
             builder.Property(movie => movie.GenreId).HasColumnName("genre_id");
-
-            //builder.HasData(...);
         }
     }
 }

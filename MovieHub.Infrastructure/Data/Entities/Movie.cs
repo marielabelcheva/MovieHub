@@ -14,7 +14,7 @@ namespace MovieHub.Infrastructure.Data.Entities
         public Guid? Id { get; set; }
 
         [Required]
-        public DateOnly Release_Date { get; set; }
+        public DateTime ReleaseDate { get; set; }
 
         [Required]
         [MaxLength(TitleMaxLength)]
@@ -33,13 +33,13 @@ namespace MovieHub.Infrastructure.Data.Entities
 
         [Required]
         [MaxLength(LanguageMaxLenth)]
-        public string? Original_Language { get; set; }
+        public string? OriginalLanguage { get; set; }
 
         [Required]
         public ICollection<string> Countries { get; set; } = new HashSet<string>();
 
         [Required]
-        public ICollection<string> Production_Companies { get; set; } = new HashSet<string>();
+        public ICollection<string> ProductionCompanies { get; set; } = new HashSet<string>();
 
         [Required]
         public double? AverageRanting { get; set; }
@@ -50,6 +50,9 @@ namespace MovieHub.Infrastructure.Data.Entities
         [Required]
         [MaxLength(URLMaxLength)]
         public string? PosterUrl { get; set; }
+
+        [MaxLength(MaxCertificationLength)]
+        public string? Certification { get; set; }
 
         public ICollection<Image> Images { get; set; } = new HashSet<Image>();
         public ICollection<Movies_Genre> Genres { get; set; } = new HashSet<Movies_Genre>();

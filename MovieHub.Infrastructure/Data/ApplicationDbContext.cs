@@ -20,10 +20,10 @@ namespace MovieHub.Infrastructure.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.ApplyConfiguration(new CrewConfiguration());
-            builder.ApplyConfiguration(new  GenreConfiguration());
+            builder.ApplyConfiguration(new GenreConfiguration());
             builder.ApplyConfiguration(new UserConfiguration());
             builder.ApplyConfiguration(new MovieConfiguration());
-            builder.ApplyConfiguration(new  ImageConfiguration());
+            builder.ApplyConfiguration(new ImageConfiguration());
             builder.ApplyConfiguration(new MoviesCrewConfiguration());
             builder.ApplyConfiguration(new MoviesGenreConfiguration());
             builder.ApplyConfiguration(new WatchedMoviesConfiguration());

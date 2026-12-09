@@ -9,7 +9,10 @@ namespace MovieHub.Infrastructure.Data.Configuration
 {
     public class UsersRolesConfiguration : IEntityTypeConfiguration<IdentityUserRole<string>>
     {
-        public void Configure(EntityTypeBuilder<IdentityUserRole<string>> builder) { builder.HasData(GiveUsersRoles()); }
+        public void Configure(EntityTypeBuilder<IdentityUserRole<string>> builder) 
+        { 
+            builder.HasData(GiveUsersRoles()); 
+        }
 
         private List<IdentityUserRole<string>> GiveUsersRoles()
         {

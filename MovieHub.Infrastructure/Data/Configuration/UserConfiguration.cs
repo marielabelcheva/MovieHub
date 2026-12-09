@@ -22,7 +22,6 @@ namespace MovieHub.Infrastructure.Data.Configuration
         private static List<User> CreateUsers()
         {
             List<User> users = new List<User>();
-            PasswordHasher<User> hasher = new PasswordHasher<User>();
 
             User user = new User()
             {
@@ -32,10 +31,11 @@ namespace MovieHub.Infrastructure.Data.Configuration
                 UserName = "test01",
                 NormalizedUserName = "TEST01",
                 Email = "test@gmail.com",
-                NormalizedEmail = "TEST@GMAIL.COM"
+                NormalizedEmail = "TEST@GMAIL.COM",
+                SecurityStamp = "11111111-1111-1111-1111-111111111111",
+                ConcurrencyStamp = "22222222-2222-2222-2222-222222222222",
+                PasswordHash = "AQAAAAIAAYagAAAAEHQY4Y5P0cG9M2kL8nV1xR7sT3wZ6yB9cD2eF4gH6jK8lM0nP2qR4sT6vW8xY0zA=="
             };
-
-            user.PasswordHash = hasher.HashPassword(user, "test01@");
             users.Add(user);
 
             user = new User()
@@ -46,11 +46,13 @@ namespace MovieHub.Infrastructure.Data.Configuration
                 UserName = "admin",
                 NormalizedUserName = "ADMIN",
                 Email = "admin@gmail.com",
-                NormalizedEmail = "ADMIN@GMAIL.COM"
+                NormalizedEmail = "ADMIN@GMAIL.COM",
+                SecurityStamp = "33333333-3333-3333-3333-333333333333",
+                ConcurrencyStamp = "44444444-4444-4444-4444-444444444444",
+                PasswordHash = "AQAAAAIAAYagAAAAEM9xK2pL7vR4tY1wZ6nB3cF8hJ5kM2qS9vX4zC7eG1iL3oN6pR8tV0wY2zB5dF=="
             };
-
-            user.PasswordHash = hasher.HashPassword(user, "Admin05@");
             users.Add(user);
+
             return users;
         }
     }

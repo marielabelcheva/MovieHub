@@ -14,10 +14,6 @@ namespace MovieHub.Infrastructure.Data.Configuration
             builder.ToTable("genres");
             builder.Property(genre => genre.Id).HasColumnName("id");
             builder.Property(genre => genre.Name).HasColumnName("name");
-
-            //builder.HasData(...);
         }
-    }
-    {
     }
 }
