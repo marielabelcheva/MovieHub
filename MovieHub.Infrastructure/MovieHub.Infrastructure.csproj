@@ -15,4 +15,9 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Data\SeedFiles\" />
+    <Folder Include="Data\Seeding\Configuration\" />
+  </ItemGroup>
+
 </Project>
