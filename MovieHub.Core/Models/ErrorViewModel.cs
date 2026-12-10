@@ -1,4 +1,4 @@
-namespace MovieHub.Web.Models
+namespace MovieHub.Core.Models
 {
     public class ErrorViewModel
     {
