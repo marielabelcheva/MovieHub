@@ -21,14 +21,14 @@ namespace MovieHub.Infrastructure.Data.Seeding
                     Id = Guid.Parse(row.Id),
                     Title = row.Title?.Trim(),
                     ReleaseDate = DateTime.TryParseExact(row.ReleaseDate?.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var releaseDate) ? releaseDate : default,
-                    DurationInMinutes = int.TryParse(row.Runtime, out var runtime) ? runtime : default,
+                    DurationInMinutes = Convert.ToInt32(double.TryParse(row.Runtime, out var runtime) ? runtime : default),
                     OriginalLanguage = row.OriginalLanguage?.Trim(),
                     Description = row.Overview?.Trim(),
                     Tagline = row.Tagline?.Trim(),
-                    ProductionCompanies = row.Companies?.Split(',').Select(s => s.Trim()).ToHashSet() ?? new HashSet<string>(),
-                    Countries = row.Countries?.Split(',').Select(s => s.Trim()).ToHashSet() ?? new HashSet  <string>(),
+                    ProductionCompanies = row.Companies?.Split(',').Select(s => s.Trim()).ToList() ?? [],
+                    Countries = row.Countries?.Split(',').Select(s => s.Trim()).ToList() ?? [],
                     AverageRanting = double.TryParse(row.Rating, out var rating) ? rating : default,
-                    Votes = int.TryParse(row.Votes, out var votes) ? votes : default,
+                    Votes = Convert.ToInt32(double.TryParse(row.Votes, out var votes) ? votes : default),
                     PosterUrl = row.Thumbnail?.Trim(),
                     Certification = row.Certification?.Trim()
                 });

@@ -12,7 +12,7 @@ namespace MovieHub.Infrastructure.Data.Configuration
         public void Configure(EntityTypeBuilder<Movies_Crew> builder)
         {
             builder.ToTable("movies_crew");
-            builder.HasKey(movie => new { movie.MovieId, movie.CrewId });
+            builder.HasKey(movie => new { movie.MovieId, movie.CrewId, movie.CrewRole });
             builder.Property(movie => movie.MovieId).HasColumnName("movie_id");
             builder.Property(movie => movie.CrewId).HasColumnName("crew_id");
             builder.Property(movie => movie.CrewRole).HasColumnName("crew_role");

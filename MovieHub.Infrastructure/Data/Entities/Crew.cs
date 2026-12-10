@@ -17,11 +17,11 @@ namespace MovieHub.Infrastructure.Data.Entities
         public string? Name { get; set; }
 
         [Required]
-        public ICollection<string> Jobs { get; set; } = new HashSet<string>();
+        public List<string> Jobs { get; set; } = [];
 
         [MaxLength(URLMaxLength)]
         public string? ImageUrl { get; set; }
 
-        public ICollection<Movies_Crew> Movies { get; set; } = new HashSet<Movies_Crew>();
+        public ICollection<Movies_Crew> Movies { get; set; } = [];
     }
 }

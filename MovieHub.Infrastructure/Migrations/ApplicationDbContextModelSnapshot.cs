@@ -310,8 +310,8 @@ namespace MovieHub.Infrastructure.Migrations
                         .HasColumnName("release_date");
 
                     b.Property<string>("Tagline")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("tagline");
 
                     b.Property<string>("Title")
@@ -340,11 +340,11 @@ namespace MovieHub.Infrastructure.Migrations
                         .HasColumnName("crew_id");
 
                     b.Property<string>("CrewRole")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("crew_role");
 
-                    b.HasKey("MovieId", "CrewId");
+                    b.HasKey("MovieId", "CrewId", "CrewRole");
 
                     b.HasIndex("CrewId");
 

@@ -16,7 +16,7 @@ namespace MovieHub.Infrastructure.Data.Configuration
 
         private static List<IdentityRole> CreateRoles()
         {
-            List<IdentityRole> roles = new List<IdentityRole>();
+            List<IdentityRole> roles = [];
 
             roles.Add(new IdentityRole()
             {

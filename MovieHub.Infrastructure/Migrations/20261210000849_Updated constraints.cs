@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MovieHub.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class DataBaseinitialMigration : Migration
+    public partial class Updatedconstraints : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -88,7 +88,7 @@ namespace MovieHub.Infrastructure.Migrations
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     release_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                     title = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    tagline = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    tagline = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     description = table.Column<string>(type: "nvarchar(max)", maxLength: 5000, nullable: false),
                     duration_minutes = table.Column<int>(type: "int", nullable: false),
                     original_language = table.Column<string>(type: "nvarchar(5)", maxLength: 5, nullable: false),
@@ -235,11 +235,11 @@ namespace MovieHub.Infrastructure.Migrations
                 {
                     movie_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     crew_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    crew_role = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    crew_role = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_movies_crew", x => new { x.movie_id, x.crew_id });
+                    table.PrimaryKey("PK_movies_crew", x => new { x.movie_id, x.crew_id, x.crew_role });
                     table.ForeignKey(
                         name: "FK_movies_crew_crew_crew_id",
                         column: x => x.crew_id,

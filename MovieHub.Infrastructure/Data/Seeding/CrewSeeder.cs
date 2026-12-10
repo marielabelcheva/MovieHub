@@ -20,7 +20,7 @@ namespace MovieHub.Infrastructure.Data.Seeding
                 {
                     Id = Guid.Parse(row.Id),
                     Name = row.Name,
-                    Jobs = row.Jobs?.Split(',').Select(job => job.Trim()).ToHashSet() ?? new HashSet<string>(),
+                    Jobs = row.Jobs?.Split(',').Select(job => job.Trim()).ToList() ?? [],
                     ImageUrl = row.Picture?.Trim()
                 });
             }

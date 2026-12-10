@@ -35,7 +35,7 @@ namespace MovieHub.Infrastructure.Data.Constants
         {
             public const int TitleMaxLength = 100;
             public const int DescriptionMaxLength = 5000;
-            public const int TaglineMaxLength = 200;
+            public const int TaglineMaxLength = 500;
             public const int ProductionCompanyMaxLength = 100;
             public const int CountryMaxLength = 70;
             public const int LanguageMaxLenth = 5;

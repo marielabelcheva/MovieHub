@@ -36,10 +36,10 @@ namespace MovieHub.Infrastructure.Data.Entities
         public string? OriginalLanguage { get; set; }
 
         [Required]
-        public ICollection<string> Countries { get; set; } = new HashSet<string>();
+        public List<string> Countries { get; set; } = [];
 
         [Required]
-        public ICollection<string> ProductionCompanies { get; set; } = new HashSet<string>();
+        public List<string> ProductionCompanies { get; set; } = [];
 
         [Required]
         public double? AverageRanting { get; set; }
@@ -54,10 +54,10 @@ namespace MovieHub.Infrastructure.Data.Entities
         [MaxLength(MaxCertificationLength)]
         public string? Certification { get; set; }
 
-        public ICollection<Image> Images { get; set; } = new HashSet<Image>();
-        public ICollection<Movies_Genre> Genres { get; set; } = new HashSet<Movies_Genre>();
-        public ICollection<Movies_Crew> Crews { get; set; } = new HashSet<Movies_Crew>();
-        public ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
-        public ICollection<Watched_Movies> WatchedMovies { get; set; } = new HashSet<Watched_Movies>();
+        public ICollection<Image> Images { get; set; } = [];
+        public ICollection<Movies_Genre> Genres { get; set; } = [];
+        public ICollection<Movies_Crew> Crews { get; set; } = [];
+        public ICollection<Review> Reviews { get; set; } = [];
+        public ICollection<Watched_Movies> WatchedMovies { get; set; } = [];
     }
 }

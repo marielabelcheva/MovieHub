@@ -21,9 +21,9 @@ namespace MovieHub.Infrastructure.Data.Configuration
 
         private static List<User> CreateUsers()
         {
-            List<User> users = new List<User>();
+            List<User> users = [];
 
-            User user = new User()
+            User user = new()
             {
                 Id = "7376f12c-855e-40ba-a5d5-d6a993022bf3",
                 FirstName = "Test",
@@ -38,7 +38,7 @@ namespace MovieHub.Infrastructure.Data.Configuration
             };
             users.Add(user);
 
-            user = new User()
+            user = new()
             {
                 Id = "06f7430b-dfbf-42ed-9618-20f2cfd24875",
                 FirstName = "Admin",

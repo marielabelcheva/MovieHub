@@ -23,7 +23,7 @@ namespace MovieHub.Infrastructure.Data.Entities
         [MaxLength(URLMaxLength)]
         public string? ProfilePictureUrl { get; set; }
 
-        public ICollection<Watched_Movies> WatchedMovies { get; set; } = new HashSet<Watched_Movies>();
-        public ICollection<Review> Reviews { get; set; } = new HashSet<Review>();
+        public ICollection<Watched_Movies> WatchedMovies { get; set; } = [];
+        public ICollection<Review> Reviews { get; set; } = [];
     }
 }

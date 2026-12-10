@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
+using static MovieHub.Infrastructure.Data.Constants.EntityConstraints.CrewConstraints;
 
 namespace MovieHub.Infrastructure.Data.Entities
 {
@@ -19,6 +20,7 @@ namespace MovieHub.Infrastructure.Data.Entities
         public Crew? Crew { get; set; }
 
         [Required]
+        [MaxLength(JobMaxLength)]
         public string? CrewRole { get; set; }
     }
 }
