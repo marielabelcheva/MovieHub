@@ -6,5 +6,6 @@ namespace MovieHub.Core.Services
 {
     public class HomeService
     {
+        //TODO: Implement HomeService method
     }
 }

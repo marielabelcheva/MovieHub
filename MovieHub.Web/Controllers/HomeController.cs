@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using MovieHub.Web.Models;
+using MovieHub.Core.Models;
 using System.Diagnostics;
 
 namespace MovieHub.Web.Controllers

@@ -6,5 +6,6 @@ namespace MovieHub.Core.Contracts
 {
     public interface ICrewService
     {
+
     }
 }

@@ -13,7 +13,6 @@
   <ItemGroup>
 	<Folder Include="Models\AccountViewModels\" />
 	<Folder Include="Models\CrewViewModels\" />
-	<Folder Include="Models\HomeViewModels\" />
 	<Folder Include="Models\GenreViewModels\" />
 	<Folder Include="Models\MovieViewModels\" />
 	<Folder Include="Models\UserViewModels\" />
