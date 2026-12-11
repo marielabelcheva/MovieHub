@@ -1,81 +1,102 @@
+using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MovieHub.Infrastructure.Data;
 using MovieHub.Infrastructure.Data.Entities;
 using MovieHub.Infrastructure.Data.Seeding;
+using MovieHub.Web.Extensions;
 
-var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
-builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-builder.Services.AddDefaultIdentity<User>(options => 
+namespace MovieHub.Web
 {
-    options.SignIn.RequireConfirmedAccount = false;
-    options.Password.RequiredLength = 5;
-})
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
-builder.Services.AddControllersWithViews();
-
-builder.Services.AddScoped<ICsvSeeder, CrewSeeder>();
-builder.Services.AddScoped<ICsvSeeder, GenreSeeder>();
-builder.Services.AddScoped<ICsvSeeder, MovieSeeder>();
-builder.Services.AddScoped<ICsvSeeder, ImageSeeder>();
-builder.Services.AddScoped<ICsvSeeder, MovieCrewSeeder>();
-builder.Services.AddScoped<ICsvSeeder, MovieGenreSeeder>();
-
-var app = builder.Build();
-
-// Seed the database with initial data
-
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    var context = services.GetRequiredService<ApplicationDbContext>();
-
-    // Прилага чакащи миграции преди сийдването
-    await context.Database.MigrateAsync();
-
-    // Път до папката с копираните CSV файлове
-    string dataDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "SeedFiles");
-
-    var seeders = services.GetServices<ICsvSeeder>().OrderBy(s => s.Order);
-
-    foreach (var seeder in seeders)
+    public class Program
     {
-        await seeder.SeedAsync(context, dataDirectory);
+        public static async Task Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlServer(connectionString));
+            builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+
+            builder.Services.AddDefaultIdentity<User>(options =>
+            {
+                options.SignIn.RequireConfirmedAccount = false;
+                options.Password.RequiredLength = 5;
+            })
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<ApplicationDbContext>();
+            builder.Services.AddControllersWithViews();
+
+            //ako resha da polzvam antiforgery token, no v momenta ne go polzvam
+
+            //builder.Services.AddControllersWithViews(options =>
+            //{
+            //    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            //});
+
+            //builder.Services.ConfigureApplicationCookie(options =>
+            //{
+            //    options.LoginPath = "/User/Login";
+            //    options.LogoutPath = "/User/Logout";
+            //});
+
+            builder.Services.AddApplicationSeedServices();
+
+            builder.Services.AddApplicationServices();
+
+            ConfigureCloudaryService(builder.Services, builder.Configuration);
+
+            builder.Services.AddResponseCaching();
+
+            var app = builder.Build();
+
+            // Seed the database with initial data
+            await app.SeedDatabaseAsync();
+
+            // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseMigrationsEndPoint();
+            }
+            else
+            {
+                app.UseExceptionHandler("/Home/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseRouting();
+
+            app.UseAuthorization();
+
+            app.MapStaticAssets();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}")
+                .WithStaticAssets();
+
+            app.MapRazorPages()
+               .WithStaticAssets();
+
+            app.Run();
+        }
+
+        private static void ConfigureCloudaryService(IServiceCollection services, IConfiguration configuration)
+        {
+            var cloudName = configuration.GetValue<string>("CloudinarySettings:CloudName");
+            var apiKey = configuration.GetValue<string>("CloudinarySettings:ApiKey");
+            var apiSecret = configuration.GetValue<string>("CloudinarySettings:ApiSecret");
+
+            if (new[] { cloudName, apiKey, apiSecret }.Any(string.IsNullOrWhiteSpace))
+            {
+                throw new ArgumentException("Please specify your Cloudinary account Information");
+            }
+
+            services.AddSingleton(new Cloudinary(new Account(cloudName, apiKey, apiSecret)));
+        }
     }
 }
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseMigrationsEndPoint();
-}
-else
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-app.UseRouting();
-
-app.UseAuthorization();
-
-app.MapStaticAssets();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
-app.MapRazorPages()
-   .WithStaticAssets();
-
-app.Run();

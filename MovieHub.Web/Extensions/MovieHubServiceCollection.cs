@@ -1,0 +1,18 @@
+﻿using MovieHub.Core.Contracts;
+using MovieHub.Core.Services;
+
+namespace MovieHub.Web.Extensions
+{
+    public static class MovieHubServiceCollection
+    {
+        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        {
+            services.AddScoped<ICrewService, CrewService>();
+            services.AddScoped<IGenreService, GenreService>();
+            services.AddScoped<IImageService, ImageService>();
+            //TODO: Add the rest of the services here
+
+            return services;
+        }
+    }
+}
