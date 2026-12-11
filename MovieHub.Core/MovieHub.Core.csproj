@@ -12,8 +12,6 @@
 
   <ItemGroup>
 	<Folder Include="Models\AccountViewModels\" />
-	<Folder Include="Models\GenreViewModels\" />
-	<Folder Include="Models\MovieViewModels\" />
 	<Folder Include="Models\UserViewModels\" />
 	<Folder Include="Models\ReviewViewModels\" />
   </ItemGroup>

@@ -26,7 +26,7 @@ namespace MovieHub.Core.Services
                 ImageUrl = viewModel.ImageUrl?.Trim()
             };
 
-            if (!await dbContext.Crew.AnyAsync(c => c.Name!.ToLower() == crew.Name.ToLower()))
+            if (!await this.dbContext.Crew.AnyAsync(c => c.Name!.ToLower() == crew.Name.ToLower()))
             {
                 await this.dbContext.Crew.AddAsync(crew);
                 await this.dbContext.SaveChangesAsync();
@@ -40,8 +40,8 @@ namespace MovieHub.Core.Services
 
         public async Task AddMovieCrewAsync(Guid? crewId, Guid? movieId, string? role)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
-            Movie? movie = await dbContext.Movies.FindAsync(movieId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
+            Movie? movie = await this.dbContext.Movies.FindAsync(movieId);
 
             if (crew != null && movie != null)
             {
@@ -52,13 +52,13 @@ namespace MovieHub.Core.Services
                     CrewRole = role?.Trim() ?? string.Empty
                 };
 
-                if (!await dbContext.Movies_Crew.AnyAsync(mc => mc.CrewId == crew.Id && mc.MovieId == movie.Id 
+                if (!await this.dbContext.Movies_Crew.AnyAsync(mc => mc.CrewId == crew.Id && mc.MovieId == movie.Id 
                 && mc.CrewRole!.ToLower() == movieCrew.CrewRole.ToLower()))
                 {
                     if(!crew.Jobs.Contains(movieCrew.CrewRole)) { crew.Jobs.Add(movieCrew.CrewRole); }
 
-                    await dbContext.Movies_Crew.AddAsync(movieCrew);
-                    await dbContext.SaveChangesAsync();
+                    await this.dbContext.Movies_Crew.AddAsync(movieCrew);
+                    await this.dbContext.SaveChangesAsync();
                 }
                 else
                 {
@@ -73,12 +73,12 @@ namespace MovieHub.Core.Services
 
         public async Task DeleteCrewAsync(Guid? crewId)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
 
             if (crew != null)
             {
-                dbContext.Crew.Remove(crew);
-                await dbContext.SaveChangesAsync();
+                this.dbContext.Crew.Remove(crew);
+                await this.dbContext.SaveChangesAsync();
             }
             else
             {
@@ -88,16 +88,16 @@ namespace MovieHub.Core.Services
 
         public async Task DeleteMovieCrewAsync(Guid? crewId, Guid? movieId, string? role)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
-            Movie? movie = await dbContext.Movies.FindAsync(movieId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
+            Movie? movie = await this.dbContext.Movies.FindAsync(movieId);
 
             if (crew != null && movie != null)
             {
-                var movieCrew = await dbContext.Movies_Crew.FirstOrDefaultAsync(mc => mc.CrewId == crew.Id && mc.MovieId == movie.Id && mc.CrewRole == role);
+                var movieCrew = await this.dbContext.Movies_Crew.FirstOrDefaultAsync(mc => mc.CrewId == crew.Id && mc.MovieId == movie.Id && mc.CrewRole == role);
                 if (movieCrew != null)
                 {
-                    dbContext.Movies_Crew.Remove(movieCrew);
-                    await dbContext.SaveChangesAsync();
+                    this.dbContext.Movies_Crew.Remove(movieCrew);
+                    await this.dbContext.SaveChangesAsync();
                 }
                 else
                 {
@@ -112,7 +112,7 @@ namespace MovieHub.Core.Services
 
         public async Task<CrewViewModel> EditCrewAsync(Guid? crewId)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
             
             if(crew != null)
             {
@@ -133,14 +133,14 @@ namespace MovieHub.Core.Services
 
         public async Task EditCrewAsync(CrewViewModel viewModel)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(viewModel.Id);
+            Crew? crew = await this.dbContext.Crew.FindAsync(viewModel.Id);
 
             if (crew != null)
             {
                 crew.Name = viewModel.Name.Trim();
                 crew.Jobs = viewModel.Jobs;
                 crew.ImageUrl = viewModel.ImageUrl?.Trim();
-                await dbContext.SaveChangesAsync();
+                await this.dbContext.SaveChangesAsync();
             }
             else
             {
@@ -177,11 +177,11 @@ namespace MovieHub.Core.Services
 
         public async Task<IEnumerable<CrewMoviesViewModel>> GetAllCrewMoviesInRoleAsync(Guid? crewId, string? role)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
 
             if(crew != null)
             {
-                return await dbContext.Movies_Crew
+                return await this.dbContext.Movies_Crew
                     .Where(mc => mc.CrewId == crew.Id && mc.CrewRole == role)
                     .Select(mc => new CrewMoviesViewModel()
                     {
@@ -201,11 +201,11 @@ namespace MovieHub.Core.Services
 
         public async Task<IEnumerable<CrewViewModel>> GetAllMovieCrewInRoleAsync(Guid? movieId, string? role)
         {
-            Movie? movie = await dbContext.Movies.FindAsync(movieId);
+            Movie? movie = await this.dbContext.Movies.FindAsync(movieId);
 
             if (movie != null)
             {
-                return await dbContext.Movies_Crew
+                return await this.dbContext.Movies_Crew
                     .Where(mc => mc.MovieId == movie.Id && mc.CrewRole == role)
                     .Select(mc => new CrewViewModel()
                     {
@@ -223,7 +223,7 @@ namespace MovieHub.Core.Services
 
         public async Task<CrewViewModel> GetCrewDataAsync(Guid? crewId)
         {
-            Crew? crew = await dbContext.Crew.FindAsync(crewId);
+            Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
 
             if (crew != null)
             {
@@ -250,18 +250,11 @@ namespace MovieHub.Core.Services
             }
         }
 
-        public Task<CrewViewModel> GetCrewDataByNameAsync(string? crewName)
+        public async Task<CrewViewModel> GetCrewDataByNameAsync(string? crewName)
         {
-            Crew? crew = dbContext.Crew.FirstOrDefault(c => c.Name!.ToLower() == crewName!.Trim().ToLower());
+            Crew? crew = await this.dbContext.Crew.FirstOrDefaultAsync(c => c.Name!.ToLower() == crewName!.Trim().ToLower());
 
-            if (crew != null)
-            {
-                return GetCrewDataAsync(crew.Id);
-            }
-            else
-            {
-                throw new NullReferenceException("Invalid crew name.");
-            }
+            return crew != null ? await GetCrewDataAsync(crew.Id) : throw new NullReferenceException("Invalid crew name.");
         }
     }
 }
