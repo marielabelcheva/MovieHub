@@ -13,7 +13,7 @@ namespace MovieHub.Infrastructure.Data.Entities
         public Guid? Id { get; set; }
 
         [Required]
-        [MaxLength (NameMaxLength)]
+        [MaxLength(NameMaxLength)]
         public string? Name { get; set; }
 
         [Required]
