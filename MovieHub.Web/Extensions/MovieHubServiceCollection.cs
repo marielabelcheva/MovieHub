@@ -12,6 +12,7 @@ namespace MovieHub.Web.Extensions
             services.AddScoped<IHomeService, HomeService>();
             services.AddScoped<IImageService, ImageService>();
             services.AddScoped<IMovieService, MovieService>();
+            services.AddScoped<IUserService, UserService>();
             //TODO: Add the rest of the services here
 
             return services;
