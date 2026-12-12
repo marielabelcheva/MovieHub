@@ -14,14 +14,13 @@ namespace MovieHub.Core.Contracts
         Task AddMovieCrewAsync(Guid? crewId, Guid? movieId, string? role);
         Task<CrewViewModel> GetCrewDataAsync(Guid? crewId);
         Task<CrewViewModel> GetCrewDataByNameAsync(string? crewName);
-
-        // data ot the models for returning a selectList in web progect
-        //Task<IEnumerable<CrewViewModel>> GetAllCrewSelectListAsync();
-
         Task<IEnumerable<CrewViewModel>> GetAllCrewAsync(int page);
         Task<IEnumerable<CrewViewModel>> GetAllCrewInRoleAsync(string? role);
+        //list of movies
         Task<IEnumerable<CrewMoviesViewModel>> GetAllCrewMoviesInRoleAsync(Guid? crewId, string? role);
+        //list of crew of a movie
         Task<IEnumerable<CrewViewModel>> GetAllMovieCrewInRoleAsync(Guid? movieId, string? role);
+        Task<IEnumerable<CrewViewModel>> GetAllMovieCrewAsync(Guid? movieId);
         Task<CrewViewModel> EditCrewAsync(Guid? crewId);
         Task EditCrewAsync(CrewViewModel viewModel);
         Task DeleteCrewAsync(Guid? crewId);

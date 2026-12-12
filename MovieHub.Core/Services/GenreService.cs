@@ -145,11 +145,12 @@ namespace MovieHub.Core.Services
             this.Pager = new Pager(totalItems, page);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
-            return await this.dbContext.Genres.Select(genre => new GenreViewModel()
+            return await this.dbContext.Genres.OrderBy(g => g.Name).Skip(skipItems).Take(this.Pager.PageSize)
+                .Select(genre => new GenreViewModel()
             {
                 Id = genre.Id,
                 Name = genre.Name ?? string.Empty
-            }).Skip(skipItems).Take(this.Pager.PageSize).ToListAsync();
+            }).ToListAsync();
         }
 
         public async Task<IEnumerable<GenreViewModel>> GetAllGenresOfAMovieAsync(Guid? movieId)
@@ -160,6 +161,7 @@ namespace MovieHub.Core.Services
             {
                 return await this.dbContext.Movies_Genres
                     .Where(mg => mg.MovieId == movie.Id)
+                    .OrderBy(mg => mg.Genre!.Name)
                     .Select(mg => new GenreViewModel()
                     {
                         Id = mg.Genre!.Id,
@@ -183,7 +185,8 @@ namespace MovieHub.Core.Services
                 int skipItems = (page - 1) * this.Pager.PageSize;
 
                 return await this.dbContext.Movies_Genres
-                    .Where(mg => mg.GenreId == genre.Id)
+                    .Where(mg => mg.GenreId == genre.Id).OrderByDescending(mg => mg.Movie!.ReleaseDate)
+                    .Skip(skipItems).Take(this.Pager.PageSize)
                     .Select(mg => new MovieViewModel()
                     {
                         Id = mg.Movie!.Id,
@@ -191,7 +194,7 @@ namespace MovieHub.Core.Services
                         ReleaseDate = mg.Movie.ReleaseDate,
                         ThumbnailUrl = mg.Movie.PosterUrl,
                         Rating = mg.Movie.AverageRanting
-                    }).Skip(skipItems).Take(this.Pager.PageSize).ToListAsync();
+                    }).ToListAsync();
             }
             else
             {

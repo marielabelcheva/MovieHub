@@ -1,11 +1,16 @@
-﻿using System;
+﻿using MovieHub.Core.Contracts;
+using MovieHub.Core.Models.HomeViewModels;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MovieHub.Core.Services
 {
-    public class HomeService
+    public class HomeService : IHomeService
     {
-        //TODO: Implement HomeService method
+        public void ContactUs(ContactUsViewModel viewModel)
+        {
+            //TODO:
+        }
     }
 }

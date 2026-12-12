@@ -13,7 +13,6 @@
   <ItemGroup>
 	<Folder Include="Models\AccountViewModels\" />
 	<Folder Include="Models\UserViewModels\" />
-	<Folder Include="Models\ReviewViewModels\" />
   </ItemGroup>
 
   <ItemGroup>

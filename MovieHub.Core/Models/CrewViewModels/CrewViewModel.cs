@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -18,7 +19,8 @@ namespace MovieHub.Core.Models.CrewViewModels
         [Required]
         public List<string> Jobs { get; set; } = [];
 
-        [MaxLength(150)]
+        public IFormFile? Image { get; set; }
+
         public string? ImageUrl { get; set; }
 
         public IEnumerable<CrewMoviesViewModel> CrewMovies { get; set; } = [];

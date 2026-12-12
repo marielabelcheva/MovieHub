@@ -10,9 +10,10 @@ using System.Text;
 
 namespace MovieHub.Core.Services
 {
-    public class CrewService(ApplicationDbContext dbContext) : ICrewService
+    public class CrewService(ApplicationDbContext dbContext, IImageService imageService) : ICrewService
     {
         private readonly ApplicationDbContext dbContext = dbContext;
+        private readonly IImageService images = imageService;
 
         public Pager Pager { get; set; } = null!;
 
@@ -22,16 +23,16 @@ namespace MovieHub.Core.Services
             {
                 Id = Guid.NewGuid(),
                 Name = viewModel.Name.Trim(),
-                Jobs = viewModel.Jobs,
-                ImageUrl = viewModel.ImageUrl?.Trim()
+                Jobs = viewModel.Jobs
             };
 
             if (!await this.dbContext.Crew.AnyAsync(c => c.Name!.ToLower() == crew.Name.ToLower()))
             {
+                crew.ImageUrl = await this.images.UploadImageAsync(viewModel.Image, "crew", crew);
+
                 await this.dbContext.Crew.AddAsync(crew);
                 await this.dbContext.SaveChangesAsync();
             }
-
             else
             {
                 throw new InvalidOperationException($"Crew with name {crew.Name} already exists.");
@@ -128,7 +129,6 @@ namespace MovieHub.Core.Services
             {
                 throw new NullReferenceException("Invalid crew ID.");
             }
-
         }
 
         public async Task EditCrewAsync(CrewViewModel viewModel)
@@ -139,7 +139,7 @@ namespace MovieHub.Core.Services
             {
                 crew.Name = viewModel.Name.Trim();
                 crew.Jobs = viewModel.Jobs;
-                crew.ImageUrl = viewModel.ImageUrl?.Trim();
+                crew.ImageUrl = viewModel.Image != null ? await this.images.UploadImageAsync(viewModel.Image, "crew", crew) : viewModel.ImageUrl;
                 await this.dbContext.SaveChangesAsync();
             }
             else
@@ -154,19 +154,8 @@ namespace MovieHub.Core.Services
             this.Pager = new Pager(totalItems, page);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
-            return await this.dbContext.Crew.Select(crew => new CrewViewModel()
-            {
-                Id = crew.Id,
-                Name = crew.Name ?? string.Empty,
-                Jobs = crew.Jobs,
-                ImageUrl = crew.ImageUrl
-            }).Skip(skipItems).Take(this.Pager.PageSize).ToListAsync();
-        }
-
-        public async Task<IEnumerable<CrewViewModel>> GetAllCrewInRoleAsync(string? role)
-        {
-            return await this.dbContext.Crew.Where(crew => crew.Jobs.Contains(role ?? string.Empty))
-                .Select(crew => new CrewViewModel()
+            return await this.dbContext.Crew.OrderBy(c => c.Name).Skip(skipItems)
+                .Take(this.Pager.PageSize).Select(crew => new CrewViewModel()
             {
                 Id = crew.Id,
                 Name = crew.Name ?? string.Empty,
@@ -175,6 +164,19 @@ namespace MovieHub.Core.Services
             }).ToListAsync();
         }
 
+        public async Task<IEnumerable<CrewViewModel>> GetAllCrewInRoleAsync(string? role)
+        {
+            return await this.dbContext.Crew.Where(crew => crew.Jobs.Any(j => j.ToLower().Contains(role!.Trim().ToLower())))
+                .OrderBy(c => c.Name).Select(crew => new CrewViewModel()
+            {
+                Id = crew.Id,
+                Name = crew.Name ?? string.Empty,
+                Jobs = crew.Jobs,
+                ImageUrl = crew.ImageUrl
+            }).ToListAsync();
+        }
+
+        //list of movies
         public async Task<IEnumerable<CrewMoviesViewModel>> GetAllCrewMoviesInRoleAsync(Guid? crewId, string? role)
         {
             Crew? crew = await this.dbContext.Crew.FindAsync(crewId);
@@ -183,6 +185,7 @@ namespace MovieHub.Core.Services
             {
                 return await this.dbContext.Movies_Crew
                     .Where(mc => mc.CrewId == crew.Id && mc.CrewRole == role)
+                    .OrderByDescending(mc => mc.Movie!.ReleaseDate)
                     .Select(mc => new CrewMoviesViewModel()
                     {
                         Role = mc.CrewRole ?? string.Empty,
@@ -199,6 +202,7 @@ namespace MovieHub.Core.Services
             }
         }
 
+        //list of crew
         public async Task<IEnumerable<CrewViewModel>> GetAllMovieCrewInRoleAsync(Guid? movieId, string? role)
         {
             Movie? movie = await this.dbContext.Movies.FindAsync(movieId);
@@ -207,6 +211,7 @@ namespace MovieHub.Core.Services
             {
                 return await this.dbContext.Movies_Crew
                     .Where(mc => mc.MovieId == movie.Id && mc.CrewRole == role)
+                    .OrderBy(mc => mc.Crew!.Name)
                     .Select(mc => new CrewViewModel()
                     {
                         Id = mc.CrewId,
@@ -219,6 +224,22 @@ namespace MovieHub.Core.Services
             {
                 throw new NullReferenceException("Invalid movie ID.");
             }
+        }
+
+        public async Task<IEnumerable<CrewViewModel>> GetAllMovieCrewAsync(Guid? movieId)
+        {
+            var roles = await this.dbContext.Movies_Crew.Where(mc => mc.MovieId == movieId)
+                .Select(mc => mc.CrewRole).Distinct().ToListAsync();
+
+            var result = new List<CrewViewModel>();
+
+            foreach (var role in roles)
+            {
+                var crewMovies = await GetAllMovieCrewInRoleAsync(movieId, role);
+                result.AddRange(crewMovies);
+            }
+
+            return result;
         }
 
         public async Task<CrewViewModel> GetCrewDataAsync(Guid? crewId)
