@@ -164,10 +164,15 @@ namespace MovieHub.Core.Services
             }).ToListAsync();
         }
 
-        public async Task<IEnumerable<CrewViewModel>> GetAllCrewInRoleAsync(string? role)
+        public async Task<IEnumerable<CrewViewModel>> GetAllCrewInRoleAsync(string? role, int page)
         {
+            int totalItems = await this.dbContext.Crew
+                .Where(crew => crew.Jobs.Any(j => j.ToLower().Contains(role!.Trim().ToLower()))).CountAsync();
+            this.Pager = new Pager(totalItems, page);
+            int skipItems = (page - 1) * this.Pager.PageSize;
+
             return await this.dbContext.Crew.Where(crew => crew.Jobs.Any(j => j.ToLower().Contains(role!.Trim().ToLower())))
-                .OrderBy(c => c.Name).Select(crew => new CrewViewModel()
+                .Skip(skipItems).Take(this.Pager.PageSize).OrderBy(c => c.Name).Select(crew => new CrewViewModel()
             {
                 Id = crew.Id,
                 Name = crew.Name ?? string.Empty,

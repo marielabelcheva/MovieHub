@@ -1,0 +1,11 @@
+﻿@using MovieHub.Core.Models.CrewViewModels
+
+@model IEnumerable<CrewViewModel>
+@{
+    Pager pager = new Pager();
+    if (ViewBag.Pager != null) { pager = ViewBag.Pager; }
+
+    ViewData["Title"] = "Contact us";
+}
+
+<!--TODO-->

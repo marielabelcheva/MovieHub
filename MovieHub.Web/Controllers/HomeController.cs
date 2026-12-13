@@ -8,18 +8,16 @@ using System.Diagnostics;
 
 namespace MovieHub.Web.Controllers
 {
-    [Authorize]
     public class HomeController(ILogger<HomeController> logger, IHomeService homeService) : Controller
     {
         private readonly ILogger<HomeController> logger = logger;
         private readonly IHomeService homeService = homeService;
 
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult Index()
         {
-            //return View();
-            return RedirectToAction("Index", "Movie");
+            return View();
+            //return RedirectToAction("Index", "Movie");
         }
 
         //public IActionResult Privacy()
@@ -28,14 +26,12 @@ namespace MovieHub.Web.Controllers
         //}
 
         [HttpGet]
-        [Authorize(Policy = "GuestOrClientOnly")]
         public IActionResult ContactUs()
         {
             return View();
         }
 
         [HttpPost]
-        [Authorize(Policy = "GuestOrClientOnly")]
         public IActionResult ContactUs(ContactUsViewModel model)
         {
             if (!ModelState.IsValid) { return View(model); }
