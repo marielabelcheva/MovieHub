@@ -1,5 +1,6 @@
 using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieHub.Infrastructure.Data;
 using MovieHub.Infrastructure.Data.Entities;
@@ -15,9 +16,9 @@ namespace MovieHub.Web
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(connectionString));
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
+                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
             builder.Services.AddDefaultIdentity<User>(options =>
@@ -27,23 +28,17 @@ namespace MovieHub.Web
             })
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
-            builder.Services.AddControllersWithViews();
 
-            //ako resha da polzvam antiforgery token, no v momenta ne go polzvam
+            builder.Services.AddControllersWithViews(options => options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+            builder.Services.AddApplicationPolicies();
 
-            //builder.Services.AddControllersWithViews(options =>
-            //{
-            //    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-            //});
-
-            //builder.Services.ConfigureApplicationCookie(options =>
-            //{
-            //    options.LoginPath = "/User/Login";
-            //    options.LogoutPath = "/User/Logout";
-            //});
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/User/Login";
+                options.LogoutPath = "/User/Logout";
+            });
 
             builder.Services.AddApplicationSeedServices();
-
             builder.Services.AddApplicationServices();
 
             ConfigureCloudaryService(builder.Services, builder.Configuration);
@@ -82,7 +77,7 @@ namespace MovieHub.Web
             app.MapRazorPages()
                .WithStaticAssets();
 
-            app.Run();
+            await app.RunAsync();
         }
 
         private static void ConfigureCloudaryService(IServiceCollection services, IConfiguration configuration)
