@@ -1,12 +1,22 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MovieHub.Core.Contracts;
 
 namespace MovieHub.Web.Controllers
 {
-    public class MovieController : Controller
+    public class MovieController(IMovieService movieService) : Controller
     {
-        public IActionResult Index()
+        private readonly IMovieService movieService = movieService;
+
+        [HttpGet]
+        public async Task<IActionResult> Index(int page = 1)
         {
-            return View();
+            var items = await this.movieService.GetAllMoviesAsync(page);
+
+            this.movieService.Pager.Controller = "Movie";
+            this.movieService.Pager.Action = "Index";
+            ViewBag.Pager = this.movieService.Pager;
+
+            return View(items);
         }
     }
 }

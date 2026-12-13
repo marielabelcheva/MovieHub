@@ -1,54 +1,50 @@
 ﻿@using MovieHub.Core.Models.HomeViewModels
-
 @model ContactUsViewModel
 
 @{
     ViewData["Title"] = "Contact us";
 }
 
-<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="py-4">
+    <div class="mb-4">
+        <span class="text-danger small text-uppercase fw-semibold">Contact</span>
+        <h2 class="fw-bold mt-1 mb-0">Get In touch with us</h2>
+    </div>
 
-<div class="ps-page--contact">
-    <div class="ps-section ps-contact">
-        <div class="container">
-            <form class="ps-form--contact" asp-action="ContactUs" method="post">
-                <div class="ps-form__header">
-                    <p>Contact</p>
-                    <h3>Get In touch with us</h3>
+    <div class="movie-card p-4 p-md-5">
+        <form asp-action="ContactUs" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="SenderName" class="form-label small text-secondary"></label>
+                    <input asp-for="SenderName" class="form-control form-control-cinema" placeholder="Your Name" />
+                    <span asp-validation-for="SenderName" class="text-danger small"></span>
                 </div>
-                <div class="ps-form__content">
-                    <div class="row">
-                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12 ">
-                            <div class="form-group">
-                                <input class="form-control" type="text" placeholder="Your Name" asp-for="SenderName">
-                                <span asp-validation-for="SenderName" class="text-danger"></span>
-                            </div>
-                        </div>
-                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12 ">
-                            <div class="form-group">
-                                <input class="form-control" type="text" placeholder="Your Email" asp-for="From">
-                                <span asp-validation-for="From" class="text-danger"></span>
-                            </div>
-                        </div>
-                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12 ">
-                            <div class="form-group">
-                                <input class="form-control" type="text" placeholder="Subject" asp-for="Subject">
-                                <span asp-validation-for="Subject" class="text-danger"></span>
-                            </div>
-                        </div>
-                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 ">
-                            <div class="form-group">
-                                <textarea class="form-control" placeholder="Your message here" rows="3" asp-for="Body"></textarea>
-                                <span asp-validation-for="Body" class="text-danger"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ps-form__submit">
-                        <button class="ps-btn">Submit</button>
-                    </div>
+
+                <div class="col-md-4">
+                    <label asp-for="From" class="form-label small text-secondary"></label>
+                    <input asp-for="From" type="email" class="form-control form-control-cinema" placeholder="Your Email" />
+                    <span asp-validation-for="From" class="text-danger small"></span>
                 </div>
-            </form>
-        </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Subject" class="form-label small text-secondary"></label>
+                    <input asp-for="Subject" class="form-control form-control-cinema" placeholder="Subject" />
+                    <span asp-validation-for="Subject" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Body" class="form-label small text-secondary"></label>
+                    <textarea asp-for="Body" class="form-control form-control-cinema" rows="4" placeholder="Your message here"></textarea>
+                    <span asp-validation-for="Body" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-cinema px-4">Submit</button>
+                </div>
+            </div>
+        </form>
     </div>
 </div>
 

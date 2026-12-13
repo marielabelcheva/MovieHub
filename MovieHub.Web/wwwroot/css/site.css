@@ -29,3 +29,128 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/*MovieHub CSS*/
+
+body {
+    background-color: #0b111e;
+    color: #e2e8f0;
+}
+
+.navbar-cinema {
+    background-color: #060a12;
+    border-bottom: 1px solid #1e293b;
+}
+
+.movie-card {
+    background-color: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+    .movie-card:hover {
+        transform: translateY(-4px);
+        border-color: #e11d48;
+    }
+
+.movie-poster {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.rating-badge {
+    color: #facc15;
+    font-weight: 600;
+}
+
+.btn-cinema {
+    background-color: #e11d48;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.45rem 1.2rem;
+    font-weight: 600;
+}
+
+    .btn-cinema:hover {
+        background-color: #be123c;
+        color: #fff;
+    }
+
+.review-box {
+    background-color: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.form-control-dark, .form-select-dark {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+}
+
+    .form-control-dark:focus, .form-select-dark:focus {
+        background-color: #0f172a;
+        color: #fff;
+        border-color: #e11d48;
+        box-shadow: none;
+    }
+
+.footer-cinema {
+    background-color: #060a12;
+    border-top: 1px solid #1e293b;
+    width: 100%;
+    margin-top: auto !important;
+}
+
+    .footer-cinema a:hover {
+        color: #e11d48 !important;
+    }
+
+.pagination-cinema .page-link {
+    background-color: #131c31;
+    border-color: #1e293b;
+    color: #e2e8f0;
+    border-radius: 8px;
+}
+
+    .pagination-cinema .page-link:hover {
+        background-color: #1e293b;
+        border-color: #334155;
+        color: #fff;
+    }
+
+.pagination-cinema .page-item.active .page-link {
+    background-color: #e11d48;
+    border-color: #e11d48;
+    color: #fff;
+    font-weight: 600;
+}
+
+.pagination-cinema .page-item.disabled .page-link {
+    background-color: #0b111e;
+    border-color: #1e293b;
+    color: #64748b;
+}
+
+.form-control-cinema {
+    background-color: #0b111e;
+    border: 1px solid #1e293b;
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+}
+
+    .form-control-cinema::placeholder {
+        color: #64748b;
+    }
+
+    .form-control-cinema:focus {
+        background-color: #0b111e;
+        border-color: #e11d48;
+        color: #f8fafc;
+        box-shadow: 0 0 0 0.2rem rgba(225, 29, 72, 0.2);
+    }

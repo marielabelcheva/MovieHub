@@ -16,7 +16,7 @@ namespace MovieHub.Core.Models.Pagination
             int startPage = currentPage - 2 <= 0 ? 1 : currentPage - 2;
             int endPage = currentPage + 2 > totalPages ? totalPages : currentPage + 2;
 
-            if (endPage > 5) { startPage = endPage - 4; }
+            if (endPage > 5) { startPage = Math.Max(1, endPage - 4); }
 
             this.TotalItems = totalItems;
             this.CurrentPage = currentPage;

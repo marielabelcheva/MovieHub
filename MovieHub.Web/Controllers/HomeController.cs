@@ -16,14 +16,14 @@ namespace MovieHub.Web.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            return View();
-            //return RedirectToAction("Index", "Movie");
+            return RedirectToAction("Index", "Movie");
         }
 
-        //public IActionResult Privacy()
-        //{
-        //    return View();
-        //}
+        [HttpGet]
+        public IActionResult Privacy()
+        {
+            return View();
+        }
 
         [HttpGet]
         public IActionResult ContactUs()

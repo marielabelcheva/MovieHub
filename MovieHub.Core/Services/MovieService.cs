@@ -130,7 +130,7 @@ namespace MovieHub.Core.Services
         public async Task<IEnumerable<MovieViewModel>> GetAllMoviesAsync(int page)
         {
             int totalItems = await this.dbContext.Movies.CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.OrderByDescending(m => m.ReleaseDate)
@@ -147,7 +147,7 @@ namespace MovieHub.Core.Services
         public async Task<IEnumerable<MovieViewModel>> GetAllMoviesByTitleAsync(string? title, int page)
         {
             int totalItems = await this.dbContext.Movies.Where(m => m.Title!.ToLower().Contains(title!.ToLower().Trim())).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.Title!.ToLower().Contains(title!.ToLower().Trim()))
@@ -199,7 +199,7 @@ namespace MovieHub.Core.Services
         {
             int totalItems = await this.dbContext.Movies
                 .Where(m => m.Certification!.ToLower().Contains(certification!.ToLower().Trim())).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.Certification!.ToLower().Contains(certification!.ToLower().Trim()))
@@ -218,7 +218,7 @@ namespace MovieHub.Core.Services
         {
             int totalItems = await this.dbContext.Movies
                 .Where(m => m.Countries.Any(c => c.ToLower().Contains(country!.Trim().ToLower()))).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.Countries.ToString()!.ToLower().Contains(country!.ToLower().Trim()))
@@ -236,7 +236,7 @@ namespace MovieHub.Core.Services
         public async Task<IEnumerable<MovieViewModel>> GetMoviesByDurationAsync(int? durationInMinutes, int page)
         {
             int totalItems = await this.dbContext.Movies.Where(m => m.DurationInMinutes == durationInMinutes).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.DurationInMinutes == durationInMinutes)
@@ -255,7 +255,7 @@ namespace MovieHub.Core.Services
         {
             int totalItems = await this.dbContext.Movies
                 .Where(m => m.OriginalLanguage!.ToLower().Contains(language!.Trim().ToLower())).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.OriginalLanguage!.ToLower().Contains(language!.Trim().ToLower()))
@@ -274,7 +274,7 @@ namespace MovieHub.Core.Services
         {
             int totalItems = await this.dbContext.Movies
                 .Where(m => m.ProductionCompanies.Any(c => c.ToLower().Contains(productionCompany!.Trim().ToLower()))).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.ProductionCompanies.Any(c => c.ToLower().Contains(productionCompany!.Trim().ToLower())))
@@ -292,7 +292,7 @@ namespace MovieHub.Core.Services
         public async Task<IEnumerable<MovieViewModel>> GetMoviesByRatingAsync(double? rating, int page)
         {
             int totalItems = await this.dbContext.Movies.Where(m => m.AverageRanting == rating).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.AverageRanting == rating)
@@ -310,7 +310,7 @@ namespace MovieHub.Core.Services
         public async Task<IEnumerable<MovieViewModel>> GetMoviesByReleaseYearAsync(DateTime? releaseDate, int page)
         {
             int totalItems = await this.dbContext.Movies.Where(m => m.ReleaseDate == releaseDate).CountAsync();
-            this.Pager = new Pager(totalItems, page);
+            this.Pager = new Pager(totalItems, page, 12);
             int skipItems = (page - 1) * this.Pager.PageSize;
 
             return await this.dbContext.Movies.Where(m => m.ReleaseDate == releaseDate)
