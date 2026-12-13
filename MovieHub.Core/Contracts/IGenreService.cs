@@ -9,7 +9,7 @@ namespace MovieHub.Core.Contracts
 {
     public interface IGenreService
     {
-        public Pager Pager { get; set; }
+        Pager Pager { get; set; }
 
         Task AddGenreAsync(GenreViewModel viewModel);
         Task AddMovieGenreAsync(Guid? genreId, Guid? movieId);

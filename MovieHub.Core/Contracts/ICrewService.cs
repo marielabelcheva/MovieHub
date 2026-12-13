@@ -8,7 +8,7 @@ namespace MovieHub.Core.Contracts
 {
     public interface ICrewService
     {
-        public Pager Pager { get; set; }
+        Pager Pager { get; set; }
 
         Task AddCrewAsync(CrewViewModel viewModel);
         Task AddMovieCrewAsync(Guid? crewId, Guid? movieId, string? role);
