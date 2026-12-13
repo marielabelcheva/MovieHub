@@ -24,6 +24,5 @@ namespace MovieHub.Core.Contracts
         Task<EditMovieViewModel> EditMovieAsync(Guid? movieId);
         Task EditMovieAsync(EditMovieViewModel viewModel);
         Task DeleteMovieAsync(Guid? movieId);
-
     }
 }

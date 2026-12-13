@@ -186,7 +186,7 @@ namespace MovieHub.Core.Services
                     Images = movie.Images,
                     Crew = await this.crewService.GetAllMovieCrewAsync(movie.Id),
                     Genres = await this.genreService.GetAllGenresOfAMovieAsync(movie.Id),
-                    Reviews = await this.reviewService.GetAllReviewOfAMovie(movie.Id)
+                    Reviews = await this.reviewService.GetAllReviewsOfAMovieAsync(movie.Id)
                 };
             }
             else

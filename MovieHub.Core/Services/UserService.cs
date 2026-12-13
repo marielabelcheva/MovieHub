@@ -50,6 +50,7 @@ namespace MovieHub.Core.Services
                 Id = user.Id,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
+                UserName = user.UserName,
                 Email = user.Email,
                 ProfilePictureURL = user.ProfilePictureUrl
             }).ToListAsync();
@@ -66,6 +67,7 @@ namespace MovieHub.Core.Services
                     Id = user.Id,
                     FirstName = user.FirstName,
                     LastName = user.LastName,
+                    UserName = user.UserName,
                     Email = user.Email,
                     ProfilePictureURL = user.ProfilePictureUrl
                 };

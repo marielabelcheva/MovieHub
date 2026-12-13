@@ -13,8 +13,8 @@ namespace MovieHub.Core.Contracts
         Task AddReviewAsync(ReviewMovieViewModel viewModel);
         Task<ReviewMovieViewModel> EditReviewAsync(Guid? id);
         Task EditReviewAsync(ReviewMovieViewModel viewModel);
-        Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAMovie(Guid? movieId);
-        Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAUser(string? userId);
-        Task DeleteReview(Guid reviewId, string? userId);
+        Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAMovieAsync(Guid? movieId);
+        Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAUserAsync(string? userId);
+        Task DeleteReviewAsync(Guid reviewId, string? userId);
     }
 }

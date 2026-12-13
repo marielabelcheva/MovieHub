@@ -13,7 +13,7 @@ namespace MovieHub.Core.Models.CrewViewModels
         [Required]
         [MaxLength(70)]
         [RegularExpression(@"^(?=.*[ \-])(?=(?:[^a-zA-Z]*[a-zA-Z]){4})(?=.*[a-zA-Z]{2,})[a-zA-Z\s\-'\.]+$",
-            ErrorMessage = "Please enter a realistic actor name with at least 5 letters, a space or hyphen, and at least one word of 2+ letters.")]
+            ErrorMessage = "Please enter a realistic name with at least 5 letters, a space or hyphen, and at least one word of 2+ letters.")]
         public string Name { get; set; } = string.Empty;
 
         [Required]

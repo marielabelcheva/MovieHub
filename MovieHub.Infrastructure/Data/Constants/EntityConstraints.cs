@@ -48,7 +48,9 @@ namespace MovieHub.Infrastructure.Data.Constants
         {
             public const int NameMinLength = 2;
             public const int NameMaxLength = 30;
+            public const int UserNameMinLength = 5;
             public const int UserNameMaxLength = 20;
+            public const int EmailMinLength = 10;
             public const int EmailMaxLength = 60;
         }
     }

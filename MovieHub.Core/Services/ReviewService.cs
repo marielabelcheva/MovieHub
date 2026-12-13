@@ -15,6 +15,27 @@ namespace MovieHub.Core.Services
         private readonly ApplicationDbContext dbContext = dbContext;
         public Pager Pager { get; set; } = null!;
 
+        private static void RateMovie(Movie? movie, int? rate)
+        {
+            if (rate == 0) { return; }
+
+            double? currentSum = movie!.AverageRanting * movie.Votes;
+            int? updatedVotes = movie.Votes + 1;
+
+            movie.AverageRanting = (currentSum + rate) / updatedVotes;
+            movie.Votes = updatedVotes;
+        }
+        private static void DeleteRateOfMovie(Movie? movie, int? rate)
+        {
+            if (rate == 0) { return; }
+
+            double? currentSum = movie!.AverageRanting * movie.Votes;
+            int? updatedVotes = movie.Votes - 1;
+
+            movie.AverageRanting = updatedVotes > 0 ? (currentSum - rate) / updatedVotes : 0d;
+            movie.Votes = updatedVotes;
+        }
+
         public async Task AddReviewAsync(ReviewMovieViewModel viewModel)
         {
             var movie = await this.dbContext.Movies.FindAsync(viewModel.MovieId);
@@ -25,30 +46,33 @@ namespace MovieHub.Core.Services
                 Review review = new()
                 {
                     Id = Guid.NewGuid(),
-                    Rate = viewModel.Rate,
+                    Rate = viewModel.Rate ?? 0,
                     Content = viewModel.Content,
                     Movie = movie,
                     User = user
                 };
 
                 await this.dbContext.Reviews.AddAsync(review);
+                RateMovie(movie, review.Rate);
                 await this.dbContext.SaveChangesAsync();
+
             }
             else { throw new NullReferenceException("Invalid movie or user Id!"); }
         }
 
-        public async Task DeleteReview(Guid reviewId, string? userId)
+        public async Task DeleteReviewAsync(Guid reviewId, string? userId)
         {
-            var review = await this.dbContext.Reviews.FindAsync(reviewId);
+            var review = await this.dbContext.Reviews.Include(r => r.Movie).FirstOrDefaultAsync(r => r.Id == reviewId);
 
             if (review != null)
             {
-                if (review.UserId == userId || review.UserId == "06f7430b-dfbf-42ed-9618-20f2cfd24875")
+                if (review.UserId == userId || userId == "06f7430b-dfbf-42ed-9618-20f2cfd24875")
                 {
                     this.dbContext.Reviews.Remove(review);
+                    DeleteRateOfMovie(review.Movie, review.Rate);
                     await this.dbContext.SaveChangesAsync();
                 }
-                else { throw new AccessViolationException("Cannot delete other user's reviews!"); }
+                else { throw new UnauthorizedAccessException("Cannot delete other user's reviews!"); }
             }
             else { throw new NullReferenceException("Invalid review ID"); }
         }
@@ -73,19 +97,23 @@ namespace MovieHub.Core.Services
 
         public async Task EditReviewAsync(ReviewMovieViewModel viewModel)
         {
-            var review = await this.dbContext.Reviews.FindAsync(viewModel.Id);
+            var review = await this.dbContext.Reviews.Include(r => r.Movie).FirstOrDefaultAsync(r => r.Id == viewModel.Id);
 
             if (review != null)
             {
-                review.Rate = viewModel.Rate;
                 review.Content = viewModel.Content;
-
+                if (review.Rate != viewModel.Rate)
+                {
+                    DeleteRateOfMovie(review.Movie, review.Rate);
+                    review.Rate = viewModel.Rate;
+                    RateMovie(review.Movie, review.Rate);
+                }
                 await this.dbContext.SaveChangesAsync();
             }
             else { throw new NullReferenceException("Invalid review ID"); }
         }
 
-        public async Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAMovie(Guid? movieId)
+        public async Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAMovieAsync(Guid? movieId)
         {
             var movie = await this.dbContext.Movies.FindAsync(movieId);
 
@@ -105,7 +133,7 @@ namespace MovieHub.Core.Services
             throw new NullReferenceException("Invalid movie ID");
         }
 
-        public async Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAUser(string? userId)
+        public async Task<IEnumerable<ReviewMovieViewModel>> GetAllReviewsOfAUserAsync(string? userId)
         {
             var user = await this.dbContext.Users.FindAsync(userId);
 
