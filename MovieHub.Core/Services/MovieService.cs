@@ -205,7 +205,7 @@ namespace MovieHub.Core.Services
                     ProductionCompanies = movie.ProductionCompanies,
                     Rating = movie.AverageRanting,
                     Votes = movie.Votes,
-                    Images = movie.Images,
+                    Images = await this.dbContext.Images.Where(i => i.MovieId == movie.Id).ToListAsync(),
                     Crew = await this.crewService.GetAllMovieCrewAsync(movie.Id),
                     Genres = await this.genreService.GetAllGenresOfAMovieAsync(movie.Id),
                     Reviews = await this.reviewService.GetAllReviewsOfAMovieAsync(movie.Id)
