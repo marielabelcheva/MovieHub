@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MovieHub.Core.Models.MovieViewModels;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -35,5 +36,7 @@ namespace MovieHub.Core.Models.Pagination
 
         public string? Controller { get; set; }
         public string? Action { get; set; }
+
+        public IBaseFilter? Filter { get; set; }
     }
 }

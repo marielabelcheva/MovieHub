@@ -1,18 +1,45 @@
-﻿@model Pager
+﻿@using MovieHub.Core.Models.MovieViewModels
+@model Pager
+@functions {
+    private Dictionary<string, string?> BuildRouteData(int page, IBaseFilter? filter)
+    {
+        var routeValues = new Dictionary<string, string?>
+        {
+            ["page"] = page.ToString()
+        };
+
+        if (filter is FilterMovieViewModel)
+        {
+            foreach (var prop in typeof(FilterMovieViewModel).GetProperties())
+            {
+                var value = prop.GetValue(filter)?.ToString();
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    routeValues[$"Filters.{prop.Name}"] = value;
+                }
+            }
+        }
+        return routeValues;
+    }
+}
+
+
 
 @if (Model.TotalPages > 1)
 {
-    <nav aria-label="Навигация по страници" class="mt-5">
+    <nav aria-label="Navigation on pages" class="mt-5">
         <ul class="pagination pagination-cinema justify-content-center flex-wrap gap-1">
             @if (Model.CurrentPage > 1)
             {
                 <li class="page-item">
-                    <a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="1"> 
+                    <a class="page-link" asp-controller="@Model.Controller" 
+                       asp-action="@Model.Action" asp-all-route-data="@BuildRouteData(1, Model.Filter)">
                        « First
                     </a>
                 </li>
                 <li class="page-item">
-                    <a class="page-link"asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.CurrentPage - 1)">
+                    <a class="page-link"asp-controller="@Model.Controller" 
+                       asp-action="@Model.Action" asp-all-route-data="@BuildRouteData(Model.CurrentPage - 1, Model.Filter)">
                         ← Previous
                     </a>
                 </li>
@@ -21,19 +48,22 @@
             @for (int i = Model.StartPage; i <= Model.EndPage; i++)
             {
                 <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
-                    <a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@i">@i</a>
+                    <a class="page-link" asp-controller="@Model.Controller" 
+                       asp-action="@Model.Action" asp-all-route-data="@BuildRouteData(i, Model.Filter)">@i</a>
                 </li>
             }
 
             @if (Model.CurrentPage < Model.TotalPages)
             {
                 <li class="page-item">
-                    <a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.CurrentPage + 1)">
+                    <a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" 
+                       asp-all-route-data="@BuildRouteData(Model.CurrentPage + 1, Model.Filter)">
                         Next →
                     </a>
                 </li>
                 <li class="page-item">
-                    <a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@Model.TotalPages">
+                    <a class="page-link" asp-controller="@Model.Controller" 
+                       asp-action="@Model.Action" asp-all-route-data="@BuildRouteData(Model.TotalPages, Model.Filter)">
                         Last »
                     </a>
                 </li>

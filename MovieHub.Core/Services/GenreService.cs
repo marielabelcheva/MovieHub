@@ -139,6 +139,16 @@ namespace MovieHub.Core.Services
             }
         }
 
+        public async Task<IEnumerable<GenreViewModel>> GetAllGenresAsync()
+        {
+            return await this.dbContext.Genres.OrderBy(g => g.Name)
+                .Select(genre => new GenreViewModel()
+                {
+                    Id = genre.Id,
+                    Name = genre.Name ?? string.Empty
+                }).ToListAsync();
+        }
+
         public async Task<IEnumerable<GenreViewModel>> GetAllGenresAsync(int page)
         {
             int totalItems = await this.dbContext.Genres.CountAsync();
@@ -172,41 +182,6 @@ namespace MovieHub.Core.Services
             {
                 throw new NullReferenceException("Invalid movie ID.");
             }
-        }
-
-        public async Task<IEnumerable<MovieViewModel>> GetAllMoviesFromGenreAsync(Guid? genreId, int page)
-        {
-            Genre? genre = await this.dbContext.Genres.FindAsync(genreId);
-
-            if (genre != null)
-            {
-                int totalItems = await this.dbContext.Movies_Genres.Where(mg => mg.GenreId == genre.Id).CountAsync();
-                this.Pager = new Pager(totalItems, page);
-                int skipItems = (page - 1) * this.Pager.PageSize;
-
-                return await this.dbContext.Movies_Genres
-                    .Where(mg => mg.GenreId == genre.Id).OrderByDescending(mg => mg.Movie!.ReleaseDate)
-                    .Skip(skipItems).Take(this.Pager.PageSize)
-                    .Select(mg => new MovieViewModel()
-                    {
-                        Id = mg.Movie!.Id,
-                        Title = mg.Movie.Title ?? string.Empty,
-                        ReleaseDate = mg.Movie.ReleaseDate,
-                        ThumbnailUrl = mg.Movie.PosterUrl,
-                        Rating = mg.Movie.AverageRanting
-                    }).ToListAsync();
-            }
-            else
-            {
-                throw new NullReferenceException("Invalid genre ID.");
-            }
-        }
-
-        public async Task<IEnumerable<MovieViewModel>> GetAllMoviesFromGenreAsync(string? genreName, int page)
-        {
-            Genre? genre = await this.dbContext.Genres.FirstOrDefaultAsync(g => g.Name!.ToLower() == genreName!.Trim().ToLower());
-
-            return genre != null ? await GetAllMoviesFromGenreAsync(genre.Id, page): throw new NullReferenceException("Invalid genre name.");
         }
     }
 }

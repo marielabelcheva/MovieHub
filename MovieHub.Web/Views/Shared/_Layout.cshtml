@@ -10,28 +10,27 @@
     <link rel="stylesheet" href="~/MovieHub.Web.styles.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-dark navbar-cinema mb-4 py-3">
+    <header class="buster-header">
+        <nav class="navbar navbar-expand-lg navbar-dark py-3">
             <div class="container">
-                <a class="navbar-brand fw-bold text-uppercase" asp-area="" asp-controller="Home" asp-action="Index">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" asp-controller="Home" asp-action="Index">
                     <span class="text-danger">Movie</span>Hub
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-uppercase fw-semibold small gap-lg-2">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Movie" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-controller="Movie" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                         @if (!User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="ContactUS">ContactUs</a>
+                                <a class="nav-link" asp-controller="Home" asp-action="ContactUS">ContactUs</a>
                             </li>
                         }
                     </ul>
@@ -39,6 +38,21 @@
                 </div>
             </div>
         </nav>
+        <div class="container pb-4">
+            <form id="globalSearchForm" action="/Movie/Index" method="get" class="buster-searchbar d-flex">
+                <select id="globalSearchType" class="form-select buster-search-select" aria-label="Search category">
+                    <option value="/Movie/Index" selected>MOVIES</option>
+                    <option value="/Crew/Index">CELEBRITIES</option>
+                </select>
+                <input type="text"
+                       name="SearchTerm"
+                       class="form-control buster-search-input"
+                       placeholder="Search for a movie or celebrity that you are looking for..." />
+                <button type="submit" class="btn buster-search-btn" aria-label="Search">
+                    🔍
+                </button>
+            </form>
+        </div>
     </header>
     <div class="container flex-grow-1 pb-5">
         <main role="main">

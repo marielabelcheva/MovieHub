@@ -14,8 +14,8 @@ namespace MovieHub.Core.Contracts
         Task AddGenreAsync(GenreViewModel viewModel);
         Task AddMovieGenreAsync(Guid? genreId, Guid? movieId);
         Task<IEnumerable<GenreViewModel>> GetAllGenresAsync(int page);
-        Task<IEnumerable<MovieViewModel>> GetAllMoviesFromGenreAsync(Guid? genreId, int page);
-        Task<IEnumerable<MovieViewModel>> GetAllMoviesFromGenreAsync(string? genreName, int page);
+        Task<IEnumerable<GenreViewModel>> GetAllGenresAsync();
+        
         Task<IEnumerable<GenreViewModel>> GetAllGenresOfAMovieAsync(Guid? movieId);
         Task<GenreViewModel> EditGenreAsync(Guid? genreId);
         Task EditGenreAsync(GenreViewModel viewModel);

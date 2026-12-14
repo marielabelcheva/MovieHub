@@ -1,22 +1,36 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MovieHub.Core.Contracts;
+using MovieHub.Core.Models.MovieViewModels;
 
 namespace MovieHub.Web.Controllers
 {
-    public class MovieController(IMovieService movieService) : Controller
+    public class MovieController(IMovieService movieService, IGenreService genreService) : Controller
     {
         private readonly IMovieService movieService = movieService;
+        private readonly IGenreService genreService = genreService;
 
         [HttpGet]
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index([FromQuery][Bind(Prefix = "Filters")] FilterMovieViewModel filter, int page = 1)
         {
-            var items = await this.movieService.GetAllMoviesAsync(page);
+            var model = new MovieIndexViewModel
+            {
+                Filters = filter ??= new FilterMovieViewModel(),
+                Movies = await this.movieService.GetByFiltersAsync(filter, page)
+            };
 
             this.movieService.Pager.Controller = "Movie";
             this.movieService.Pager.Action = "Index";
             ViewBag.Pager = this.movieService.Pager;
 
-            return View(items);
+            var genres = await this.genreService.GetAllGenresAsync();
+            ViewBag.Genres = genres.Select(g => new SelectListItem 
+                { 
+                    Value = g.Id.ToString(),
+                    Text = g.Name
+                }).ToList();
+
+            return View(model);
         }
 
         [HttpGet]

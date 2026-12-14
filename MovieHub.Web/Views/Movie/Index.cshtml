@@ -1,10 +1,10 @@
 ﻿@using MovieHub.Core.Models.MovieViewModels
-
-@model IEnumerable<MovieViewModel>
+@model MovieIndexViewModel
 @{
     Pager pager = new Pager();
     if (ViewBag.Pager != null) { pager = ViewBag.Pager; }
     ViewData["Title"] = "Movies";
+    var genres = ViewBag.Genres as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -13,41 +13,144 @@
 </div>
 
 <div class="row g-4">
-    @foreach (var movie in Model)
-    {
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="movie-card h-100 d-flex flex-column position-relative">
-                <img src="@("https://image.tmdb.org/t/p/w500/" + movie.ThumbnailUrl)" alt="@movie.Title" 
-                     class="movie-poster js-poster-fallback" />
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="text-secondary">@movie.ReleaseDate?.ToString("dd.MM.yyyy")</small>
-                        <span class="rating-badge">★ @(movie.Rating?.ToString("0.0") ?? "0.0")</span>
-                    </div>
-                    <h5 class="fw-bold mb-3">
-                        <a asp-controller="Movie"
-                           asp-action="Details"
-                           asp-route-movieId="@movie.Id"
-                           class="text-decoration-none text-light stretched-link">
-                            @movie.Title
-                        </a>
-                    </h5>
+    <div class="col-lg-9">
+        <div class="buster-topbar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <form asp-controller="Movie" asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                <input type="hidden" asp-for="Filters.Title" />
+                <input type="hidden" asp-for="Filters.GenreId" />
+                <input type="hidden" asp-for="Filters.RatingRange" />
+                <input type="hidden" asp-for="Filters.Year" />
 
-                    <div class="mt-auto position-relative z-2">
-                        <form asp-controller="Movie"
-                              asp-action="MarkAsWatched"
-                              asp-route-id="@movie.Id"
-                              method="post">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="btn btn-watched w-100 btn-sm">
-                                ✓ Mark as Watched
-                            </button>
-                        </form>
+                <label asp-for="Filters.SortBy" class="text-secondary small mb-0 text-nowrap">Sort by:</label>
+                <select asp-for="Filters.SortBy" id="movieSortSelect" class="form-select form-select-sm buster-input">
+                    <option value="">Rating Descending</option>
+                    <option value="rating_asc">Rating Ascending</option>
+                    <option value="date_desc">Release Date Descending</option>
+                    <option value="date_asc">Release Date Ascending</option>
+                    <option value="title_asc">Title (A - Z)</option>
+                </select>
+            </form>
+        </div>
+        <div class="row g-4">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="movie-card h-100 d-flex flex-column position-relative">
+                        <img src="@("https://image.tmdb.org/t/p/w500/" + movie.ThumbnailUrl)" alt="@movie.Title"
+                             class="movie-poster js-poster-fallback" />
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <small class="text-secondary">@movie.ReleaseDate?.ToString("dd.MM.yyyy")</small>
+                                <span class="rating-badge">★ @(movie.Rating?.ToString("0.0") ?? "0.0")</span>
+                            </div>
+                            <h5 class="fw-bold mb-3">
+                                <a asp-controller="Movie"
+                                   asp-action="Details"
+                                   asp-route-movieId="@movie.Id"
+                                   class="text-decoration-none text-light stretched-link">
+                                    @movie.Title
+                                </a>
+                            </h5>
+
+                            <div class="mt-auto position-relative z-2">
+                                <form asp-controller="Movie"
+                                      asp-action="MarkAsWatched"
+                                      asp-route-id="@movie.Id"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-watched w-100 btn-sm">
+                                        ✓ Mark as Watched
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            }
         </div>
-    }
+    </div>
+    <div class="col-lg-3">
+        <div class="buster-sidebar-title">SEARCH FOR MOVIE</div>
+        <div class="buster-sidebar-box">
+            <form asp-controller="Movie" asp-action="Index" method="get">
+                <input type="hidden" asp-for="Filters.SortBy" />
+
+                <div class="mb-3">
+                    <label asp-for="Filters.Title" class="form-label small fw-semibold text-light">Movie name</label>
+                    <input asp-for="Filters.Title" class="form-control buster-input" placeholder="Enter keywords" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Filters.GenreId" class="form-label small fw-semibold text-light">Genre</label>
+                    <select asp-for="Filters.GenreId" asp-items="genres" class="form-select buster-input">
+                        <option value="">All genres</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Filters.RatingRange" class="form-label small fw-semibold text-light">Rating Range</label>
+                    <select asp-for="Filters.RatingRange" class="form-select buster-input">
+                        <option value="">-- Select the rating range --</option>
+                        <option value="8-10">8.0 - 10.0 ★</option>
+                        <option value="6-8">6.0 - 7.9 ★</option>
+                        <option value="4-6">4.0 - 5.9 ★</option>
+                        <option value="2-4">2.0 - 3.9 ★</option>
+                        <option value="0-2">Below 2.0 ★</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Filters.Year" class="form-label small fw-semibold text-light">Release Year</label>
+                    <input asp-for="Filters.Year" type="number" min="1940" max="2035"
+                           class="form-control buster-input" placeholder="e.g. 2024" />
+                </div>
+
+                <button type="submit" class="btn btn-cinema w-100 fw-bold text-uppercase py-2">
+                    SUBMIT
+                </button>
+                <a asp-controller="Movie" asp-action="Index" class="btn btn-link btn-sm text-secondary w-100 mt-2 text-decoration-none">
+                    Reset filters
+                </a>
+            </form>
+        </div>
+    </div>
 </div>
 
 <partial name="_Pager" model="@pager" />
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sortSelect = document.getElementById("movieSortSelect");
+            if (sortSelect instanceof HTMLSelectElement) {
+                sortSelect.addEventListener("change", function () {
+                    const form = sortSelect.closest("form");
+                    if (!form) return;
+
+                    if (typeof form.requestSubmit === "function") {
+                        form.requestSubmit();
+                    } else {
+                        form.submit();
+                    }
+                });
+            }
+
+            const getForms = document.querySelectorAll('form[method="get"]');
+            getForms.forEach(function (form) {
+                form.addEventListener("submit", function () {
+                    const fields = form.querySelectorAll("input, select, textarea");
+                    fields.forEach(function (field) {
+                        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
+                            if (field instanceof HTMLInputElement && (field.type === "submit" || field.type === "button" || field.type === "reset")) {
+                                return;
+                            }
+                            if (field.value === "") {
+                                field.disabled = true;
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

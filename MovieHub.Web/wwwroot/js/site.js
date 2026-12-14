@@ -16,3 +16,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+const searchType = document.getElementById("globalSearchType");
+const searchForm = document.getElementById("globalSearchForm");
+if (searchType && searchForm) {
+    searchType.addEventListener("change", function () {
+        searchForm.action = this.value;
+    });
+}
