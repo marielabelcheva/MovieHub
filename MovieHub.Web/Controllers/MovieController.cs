@@ -18,5 +18,12 @@ namespace MovieHub.Web.Controllers
 
             return View(items);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(Guid? movieId)
+        {
+            var model = await this.movieService.GetMovieDataAsync(movieId);
+            return View(model);
+        }
     }
 }

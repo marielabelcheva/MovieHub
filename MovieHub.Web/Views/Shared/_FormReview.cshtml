@@ -1,0 +1,28 @@
+﻿@model Guid
+@{
+    var actionName = ViewData["Action"] as string ?? "Create";
+}
+
+
+<form asp-controller="Reviews" asp-action="@actionName" method="post">
+    <div class="modal-body">
+        <input type="hidden" name="ModelId" value="@Model" />
+
+        <div class="mb-3">
+            <label class="form-label small text-secondary">Rating (1–10)</label>
+            <input type="number" name="Rating" min="1" max="10" step="0.5" value="8"
+                   class="form-control form-control-cinema"/>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label small text-secondary">Review</label>
+            <textarea name="Content" rows="4" placeholder="Share your thoughts about the movie..."
+                      class="form-control form-control-cinema"></textarea>
+        </div>
+    </div>
+
+    <div class="modal-footer border-secondary-subtle">
+        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-cinema btn-sm px-4">Submit Review</button>
+    </div>
+</form>

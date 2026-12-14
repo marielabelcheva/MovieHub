@@ -168,3 +168,53 @@ body {
         .form-control-cinema[type="file"]::file-selector-button:hover {
             background-color: #e11d48;
         }
+
+.photo-gallery-card {
+    aspect-ratio: 16 / 9;
+    background-color: #060a12;
+}
+
+.photo-gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.photo-gallery-card:hover .photo-gallery-img {
+    transform: scale(1.05);
+    filter: brightness(1.06);
+}
+
+.photo-gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6, 10, 18, 0.55), transparent 55%);
+    pointer-events: none;
+}
+
+.btn-watched {
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: all 0.2s ease;
+}
+
+    .btn-watched:hover,
+    .btn-watched:focus-visible {
+        background: linear-gradient(135deg, #e11d48, #be123c);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-watched.is-watched {
+        background: rgba(16, 185, 129, 0.14);
+        border-color: rgba(16, 185, 129, 0.45);
+        color: #6ee7b7;
+    }

@@ -1,0 +1,158 @@
+﻿@using MovieHub.Core.Models.MovieViewModels
+@model MovieDataViewModel
+
+@{
+    ViewData["Title"] = Model.Title ?? "Movie Details";
+}
+
+<div class="py-4">
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-outline-light btn-sm">← Back to Catalog</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4 col-lg-3">
+            <div class="movie-card p-2">
+                <img src="@("https://image.tmdb.org/t/p/w500/" + Model.PosterUrl)" alt="@Model.Title" class="w-100 rounded-2 js-poster-fallback" 
+                style="object-fit: cover; max-height: 460px;" />
+            </div>
+        </div>
+
+        <div class="col-md-8 col-lg-9">
+            <div class="movie-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                        <h2 class="fw-bold mb-1">
+                            @Model.Title
+                            <span class="text-secondary fw-normal fs-4">(@Model.ReleaseDate.Year)</span>
+                        </h2>
+                        @if (!string.IsNullOrWhiteSpace(Model.Tagline))
+                        {
+                            <p class="fst-italic text-secondary mb-2">@Model.Tagline</p>
+                        }
+                    </div>
+
+                    <div class="text-end">
+                        <span class="rating-badge fs-6">★ @(Model.Rating?.ToString("0.0") ?? "0.0") / 10</span>
+                        <div class="small text-secondary mt-1">@(Model.Votes ?? 0) votes</div>
+                    </div>
+                </div>
+
+                @if (Model.Genres != null && Model.Genres.Any())
+                {
+                    <div class="mb-3 d-flex flex-wrap gap-2">
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <span class="badge bg-dark border border-secondary-subtle text-light px-3 py-2">@genre.Name</span>
+                        }
+                    </div>
+                }
+
+                <p class="text-light lh-base mb-4">@Model.Description</p>
+
+                <div class="row g-3 small text-secondary border-top border-secondary-subtle pt-3">
+                    <div class="col-sm-6 col-md-4">
+                        <strong class="text-light d-block">Release Date:</strong>
+                        @Model.ReleaseDate.ToString("dd.MM.yyyy")
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <strong class="text-light d-block">Duration:</strong>
+                        @(Model.Duration ?? 0) min
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <strong class="text-light d-block">Language / Cert:</strong>
+                        @Model.OriginalLanguage @(string.IsNullOrWhiteSpace(Model.Certification) ? "" : $"• {Model.Certification}")
+                    </div>
+                    @if (Model.Countries.Any())
+                    {
+                        <div class="col-sm-6">
+                            <strong class="text-light d-block">Countries:</strong>
+                            @string.Join(", ", Model.Countries)
+                        </div>
+                    }
+                    @if (Model.ProductionCompanies.Any())
+                    {
+                        <div class="col-sm-6">
+                            <strong class="text-light d-block">Production:</strong>
+                            @string.Join(", ", Model.ProductionCompanies)
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Табове за отделни списъци (Reviews / Cast & Crew) -->
+    <ul class="nav nav-tabs border-secondary-subtle mt-5 mb-4" id="movieTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active bg-transparent text-light fw-semibold"
+                    id="reviews-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#reviews-pane"
+                    type="button"
+                    role="tab">
+                Reviews (@(Model.Reviews?.Count() ?? 0))
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link bg-transparent text-secondary fw-semibold"
+                    id="photos-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#photos-pane"
+                    type="button"
+                    role="tab">
+                Photos (@(Model.Images?.Count() ?? 0))
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link bg-transparent text-secondary fw-semibold"
+                    id="cast-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#cast-pane"
+                    type="button"
+                    role="tab">
+                Cast & Crew (@(Model.Crew?.Count() ?? 0))
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="movieTabsContent">
+        <div class="tab-pane fade" id="reviews-pane" role="tabpanel">
+            <partial name="_ReviewMovie" model="Model.Reviews" />
+        </div>
+        <div class="tab-pane fade" id="photos-pane" role="tabpanel" aria-labelledby="photos-tab">
+            <partial name="_MoviePhotos" model="Model.Images" />
+        </div>
+        <div class="tab-pane fade" id="cast-pane" role="tabpanel">
+            <partial name="_MovieCast" model="Model.Crew" />
+        </div>
+    </div>
+</div>
+
+<!-- Модално прозорче за добавяне на ревю -->
+<div class="modal fade" id="addReviewModal" tabindex="-1" aria-labelledby="addReviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-light border border-secondary-subtle">
+            <div class="modal-header border-secondary-subtle">
+                <h5 class="modal-title fw-bold" id="addReviewModalLabel">Write a Review — @Model.Title</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <partial name="_FormReview" model="Model.Id" view-data='@new ViewDataDictionary(ViewData) { ["ReviewAction"] = "AddReview" }' />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('#movieTabs button[data-bs-toggle="tab"]').forEach(btn => {
+            btn.addEventListener('shown.bs.tab', () => {
+                document.querySelectorAll('#movieTabs button').forEach(b => {
+                    b.classList.remove('text-light');
+                    b.classList.add('text-secondary');
+                });
+                btn.classList.remove('text-secondary');
+                btn.classList.add('text-light');
+            });
+        });
+    </script>
+}

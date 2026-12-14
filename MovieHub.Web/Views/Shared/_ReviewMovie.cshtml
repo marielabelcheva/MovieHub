@@ -1,0 +1,41 @@
+﻿@using MovieHub.Core.Models.ReviewViewModels
+
+@model IEnumerable<ReviewMovieViewModel>
+
+<div class="movie-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0">Reviews</h4>
+            <small class="text-secondary">@(Model.Count()) total reviews</small>
+        </div>
+
+        <button type="button"
+                class="btn btn-cinema btn-sm px-3"
+                data-bs-toggle="modal"
+                data-bs-target="#addReviewModal">
+            + Write Review
+        </button>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var review in Model)
+            {
+                <div class="p-3 rounded-3 border border-secondary-subtle" style="background-color: #0b111e;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold text-light">@review.Rate</span>
+                        <span class="rating-badge">★ @review.Rate</span>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        @review.Content!.ToString()
+                    </p>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-secondary mb-0">No reviews yet. Be the first to write one!</p>
+    }
+</div>

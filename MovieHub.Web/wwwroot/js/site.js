@@ -1,4 +1,18 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿function applyPosterFallback(img) {
+    const fallback = img.dataset.fallbackSrc || "https://placehold.co/400x600/131c31/e2e8f0?text=No+Poster";
+    if (img.src !== fallback) {
+        img.src = fallback;
+    }
+}
 
-// Write your JavaScript code.
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("img.js-poster-fallback").forEach(function (img) {
+        img.addEventListener("error", function () {
+            applyPosterFallback(img);
+        }, { once: true });
+
+        if (img.complete && img.naturalWidth === 0) {
+            applyPosterFallback(img);
+        }
+    });
+});
