@@ -10,10 +10,6 @@ namespace MovieHub.Core.Models.AccountViewModels
     public class RegisterViewModel
     {
         [Required]
-        [StringLength(UserNameMaxLength, MinimumLength = UserNameMinLength, ErrorMessage = "Username must be between 5 and 20 characters.")]
-        public string? UserName { get; set; }
-
-        [Required]
         [StringLength(NameMaxLength, MinimumLength = NameMinLength, ErrorMessage = "Name must be between 2 and 30 characters.")]
         [RegularExpression(@"^[a-zA-Z]+(\.?[ '-][a-zA-Z]+)*\.?$", ErrorMessage = "Name must contain only letters," +
             " spaces, hyphens, apostrophes, or periods.")]

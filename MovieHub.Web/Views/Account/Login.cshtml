@@ -1,0 +1,81 @@
+﻿@using MovieHub.Core.Models.AccountViewModels
+
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="row justify-content-center align-items-center py-5">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="movie-card p-4 p-sm-5">
+            <div class="text-center mb-4">
+                <span class="text-danger small text-uppercase fw-semibold">Welcome Back</span>
+                <h2 class="fw-bold text-uppercase mt-1 mb-0">Log In</h2>
+            </div>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label small text-uppercase fw-semibold text-secondary">Email</label>
+                    <input asp-for="Email" class="form-control form-control-cinema" autocomplete="username" placeholder="name@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label small text-uppercase fw-semibold text-secondary">Password</label>
+                    <input asp-for="Password" class="form-control form-control-cinema" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                @* <div class="d-flex justify-content-between align-items-center mb-4 small">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        <label class="form-check-label text-secondary" asp-for="Input.RememberMe">
+                            @Html.DisplayNameFor(m => m.Input.RememberMe)
+                        </label>
+                    </div>
+                    <a id="forgot-password" asp-page="./ForgotPassword" class="text-secondary text-decoration-none">Forgot password?</a>
+                </div> *@
+
+                <button id="login-submit" type="submit" class="btn btn-cinema w-100 py-2 text-uppercase fw-bold">
+                    Log In
+                </button>
+
+                <div class="text-center mt-4 small text-secondary">
+                    Don't have an account?
+                    <a asp-controller="Account" asp-action="Register" class="text-danger text-decoration-none fw-semibold">
+                        Sign Up
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            function checkInputs() {
+                let allFilled = true;
+                $(".required-field").each(function() {
+                    if ($(this).val().trim() === "") {
+                        allFilled = false;
+                        return false;
+                    }
+                });
+                $("#submitBtn").prop("disabled", !allFilled);
+            }
+            $(".required-field").on("input", function() {
+                checkInputs();
+                var form = $(this).closest("form");
+                if (form.data("validator")) {
+                    form.validate().element(this);
+                }
+            });
+        });
+    </script>
+}

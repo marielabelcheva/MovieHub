@@ -4,9 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieHub.Infrastructure.Data;
 using MovieHub.Infrastructure.Data.Entities;
-using MovieHub.Infrastructure.Data.Seeding;
 using MovieHub.Web.Extensions;
-using MovieHub.Web.Data;
 
 namespace MovieHub.Web
 {
