@@ -56,26 +56,4 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-
-    <script>
-        $(document).ready(function() {
-            function checkInputs() {
-                let allFilled = true;
-                $(".required-field").each(function() {
-                    if ($(this).val().trim() === "") {
-                        allFilled = false;
-                        return false;
-                    }
-                });
-                $("#submitBtn").prop("disabled", !allFilled);
-            }
-            $(".required-field").on("input", function() {
-                checkInputs();
-                var form = $(this).closest("form");
-                if (form.data("validator")) {
-                    form.validate().element(this);
-                }
-            });
-        });
-    </script>
 }

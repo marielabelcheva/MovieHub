@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MovieHub.Core.Contracts;
 using MovieHub.Core.Models.MovieViewModels;
@@ -38,6 +39,19 @@ namespace MovieHub.Web.Controllers
         {
             var model = await this.movieService.GetMovieDataAsync(movieId);
             return View(model);
+        }
+
+        [HttpGet]
+        //[Authorize(Roles = "Administrator")]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create(MovieDataViewModel viewModel)
+        {
+            try { await this.movieService.AddMovieAsync(viewModel); }
+            catch(Exception ex) { TempData["message"] = ex.Message; }
+
+            return RedirectToAction("Index");
         }
     }
 }

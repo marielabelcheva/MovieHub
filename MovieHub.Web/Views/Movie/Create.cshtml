@@ -1,0 +1,160 @@
+﻿@using MovieHub.Core.Models.MovieViewModels
+
+@model MovieDataViewModel
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-xl-10">
+        <div class="movie-card p-4 p-sm-5">
+            <div class="text-center mb-4">
+                <span class="text-danger small text-uppercase fw-semibold">MovieHub Catalog</span>
+                <h2 class="fw-bold text-uppercase mt-1 mb-0">Add Movie</h2>
+            </div>
+
+            <form asp-controller="Movie" asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label small text-uppercase fw-semibold text-secondary d-flex justify-content-between align-items-center">
+                                <span>Title</span>
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle text-uppercase">Required</span>
+                            </label>
+                            <input asp-for="Title" class="form-control form-control-cinema required-field" placeholder="Movie title" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Tagline" class="form-label small text-uppercase fw-semibold text-secondary">
+                                Tagline <span class="text-lowercase fw-normal">(optional)</span>
+                            </label>
+                            <input asp-for="Tagline" class="form-control form-control-cinema" placeholder="Short tagline" />
+                            <span asp-validation-for="Tagline" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label small text-uppercase fw-semibold text-secondary d-flex justify-content-between align-items-center">
+                                <span>Description</span>
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle text-uppercase">Required</span>
+                            </label>
+                            <textarea asp-for="Description" rows="4" class="form-control form-control-cinema required-field" placeholder="Write plot summary..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 align-items-end">
+                            <div class="col-sm-6 col-md-4">
+                                <label asp-for="ReleaseDate" class="form-label small text-uppercase fw-semibold text-secondary d-flex justify-content-between align-items-center">
+                                    <span>Release Date</span>
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle text-uppercase">Req</span>
+                                </label>
+                                <input asp-for="ReleaseDate" type="date" class="form-control form-control-cinema movie-date-input required-field" />
+                                <span asp-validation-for="ReleaseDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-6 col-sm-3 col-md-2">
+                                <label asp-for="Duration" class="form-label small text-uppercase fw-semibold text-secondary d-flex justify-content-between align-items-center">
+                                    <span>Min</span>
+                                    <span class="text-danger fw-bold">*</span>
+                                </label>
+                                <input asp-for="Duration" type="number" min="1" class="form-control form-control-cinema required-field" placeholder="120" />
+                                <span asp-validation-for="Duration" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-6 col-sm-3 col-md-2">
+                                <label asp-for="Rating" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Rating <span class="text-lowercase fw-normal">(opt)</span>
+                                </label>
+                                <input asp-for="Rating" type="number" step="0.1" min="0" max="10" class="form-control form-control-cinema" placeholder="8.0" />
+                                <span asp-validation-for="Rating" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-2">
+                                <label asp-for="Votes" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Votes <span class="text-lowercase fw-normal">(opt)</span>
+                                </label>
+                                <input asp-for="Votes" type="number" min="0" class="form-control form-control-cinema" placeholder="0" />
+                                <span asp-validation-for="Votes" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-2">
+                                <label asp-for="Certification" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Cert <span class="text-lowercase fw-normal">(opt)</span>
+                                </label>
+                                <input asp-for="Certification" maxlength="15" class="form-control form-control-cinema" placeholder="PG-13" />
+                                <span asp-validation-for="Certification" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <label asp-for="OriginalLanguage" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Lang <span class="text-lowercase fw-normal">(opt)</span>
+                                </label>
+                                <input asp-for="OriginalLanguage" maxlength="20" class="form-control form-control-cinema" placeholder="EN" />
+                                <span asp-validation-for="OriginalLanguage" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-sm-6 col-md-4">
+                                <label asp-for="Countries" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Countries <span class="text-lowercase fw-normal">(optional)</span>
+                                </label>
+                                <input asp-for="Countries" class="form-control form-control-cinema" placeholder="USA, UK" />
+                                <span asp-validation-for="Countries" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-sm-12 col-md-5">
+                                <label asp-for="ProductionCompanies" class="form-label small text-uppercase fw-semibold text-secondary">
+                                    Studios <span class="text-lowercase fw-normal">(optional)</span>
+                                </label>
+                                <input asp-for="ProductionCompanies" class="form-control form-control-cinema" placeholder="Production companies" />
+                                <span asp-validation-for="ProductionCompanies" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="mb-3">
+                            <label asp-for="PosterUrl" class="form-label small text-uppercase fw-semibold text-secondary">
+                                Poster URL <span class="text-lowercase fw-normal">(optional)</span>
+                            </label>
+                            <input asp-for="PosterUrl" class="form-control form-control-cinema" placeholder="https://..." />
+                            <span asp-validation-for="PosterUrl" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFiles" class="form-label small text-uppercase fw-semibold text-secondary">
+                                Gallery Images <span class="text-lowercase fw-normal">(optional, multiple)</span>
+                            </label>
+                            <input asp-for="ImageFiles"
+                                   id="movieImagesInput"
+                                   type="file"
+                                   accept="image/gif, image/jpeg, image/png, image/jpg, image/webp"
+                                   multiple
+                                   class="form-control form-control-cinema" />
+                            <span asp-validation-for="ImageFiles" class="text-danger small"></span>
+                        </div>
+
+                        <div id="movieImagesPreview" class="row g-2 mt-2"></div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-secondary-subtle">
+                    <a asp-controller="Movie" asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                    <button id="submitBtn" type="submit" class="btn btn-cinema px-4 py-2 text-uppercase fw-bold">
+                        Save Movie
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        if (typeof initDateRangeValidationFix === "function") {
+            initDateRangeValidationFix();
+        }
+    </script>
+}

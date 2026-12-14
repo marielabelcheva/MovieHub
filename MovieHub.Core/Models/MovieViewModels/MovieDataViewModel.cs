@@ -16,7 +16,7 @@ namespace MovieHub.Core.Models.MovieViewModels
 
         [Required]
         [DataType(DataType.Date)]
-        [Range(typeof(DateTime), "1/1/1900", "1/1/2100")]
+        [Range(typeof(DateTime), "1888-01-01", "2100-12-31", ErrorMessage = "Release date must be between 1888 and 2100.")]
         public DateTime ReleaseDate { get; set; }
 
         [Required]
