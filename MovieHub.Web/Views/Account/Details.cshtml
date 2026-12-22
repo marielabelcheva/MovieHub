@@ -15,52 +15,7 @@
 
 <section class="container py-5">
     <div class="row g-4 align-items-start">
-        <aside class="col-12 col-lg-3">
-            <div class="profile-sidebar p-4 text-center">
-                <div class="profile-avatar-wrap mx-auto mb-3">
-                    @if (!string.IsNullOrWhiteSpace(Model.ProfilePictureURL))
-                    {
-                        <img src="@Model.ProfilePictureURL" alt="@displayName" class="profile-avatar-img js-poster-fallback" />
-                    }
-                    else
-                    {
-                        <div class="profile-avatar-fallback" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="54" height="54" fill="currentColor">
-                                <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.87 0-7.5 1.94-7.5 4.5V20.5h15v-1.75c0-2.56-3.63-4.5-7.5-4.5Z" />
-                            </svg>
-                        </div>
-                    }
-                </div>
-                <ul class="nav flex-column profile-nav text-start mb-4">
-                    <li class="nav-item">
-                        <a asp-action="Details" asp-route-id="@Model.Id" class="nav-link active">Profile</a>
-                    </li>
-                    @if (!User.IsInRole("Client"))
-                    {
-                        <li class="nav-item">
-                            <a asp-controller="Movie" asp-action="Favorites" asp-route-userId="@Model.Id" class="nav-link">Favorite Movies</a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="Review" asp-action="MyReviews" asp-route-userId="@Model.Id" class="nav-link">Rated Movies</a>
-                        </li>
-                    }
-                </ul>
-                @if(!User.IsInRole("Client") || Model.UserName=="admin")
-                {
-                    <hr class="border-secondary-subtle my-3" />
-                
-                    <ul class="nav flex-column profile-nav text-start">
-                        <li class="nav-item">
-                            <a asp-action="UpdatePass" asp-route-Id="@Model.Id" class="nav-link">Change Password</a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-action="Logout" class="nav-link">Log Out</a>
-                        </li>
-                    </ul>
-                }
-            </div>
-        </aside>
-
+        <partial name="_AccountActions" model="@Model" />
         <div class="col-12 col-lg-9">
             <div class="profile-panel p-4 p-md-5">
                 <h2 class="h6 text-uppercase fw-bold text-white pb-3 mb-4 border-bottom border-secondary-subtle">
@@ -86,7 +41,10 @@
                     </div>
                 </div>
                 <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 gap-sm-4 mt-4 pt-3 border-top border-secondary-subtle">
-                    <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-profile-edit px-4">Edit</a>
+                    @if (User.IsInRole("Client") || Model.UserName == "admin")
+                    {
+                        <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-profile-edit px-4">Edit</a>
+                    }
 
                     <button type="button"
                             class="btn btn-profile-delete px-4"

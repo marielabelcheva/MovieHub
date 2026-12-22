@@ -98,8 +98,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        //[Authorize(Roles = "Administrator")]
-        [AllowAnonymous]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> Index()
         {
             var result = await this.userService.GetAllUsersAsync();
@@ -118,8 +117,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        //[Authorize]
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Details(string id)
         {
             var user = await this.userService.GetUserByIdAsync(id);
@@ -128,8 +126,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        //[Authorize]
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Update(string id)
         {
             var user = await this.userService.GetUserByIdAsync(id);
@@ -138,7 +135,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpPost]
-        //[Authorize]
+        [Authorize]
         [AllowAnonymous]
         public async Task<IActionResult> Update(UserViewModel viewModel)
         {
@@ -154,6 +151,5 @@ namespace MovieHub.Web.Controllers
 
             return RedirectToAction("Details", viewModel.Id);
         }
-        //update password
     }
 }

@@ -5,3 +5,58 @@
     ViewData["Title"] = "Update profile";
 }
 
+
+<section class="container py-5">
+    <div class="row g-4 align-items-start">
+        <partial name="_AccountActions" model="@Model" />
+        <div class="col-12 col-lg-9">
+            <div class="profile-panel p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="text-danger small text-uppercase fw-semibold">Profile</span>
+                    <h2 class="fw-bold text-uppercase mt-1 mb-0">Edit</h2>
+                </div>
+
+                <form asp-controller="Account" asp-action="Update" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FirstName" class="form-label small text-uppercase fw-semibold text-secondary">First Name</label>
+                        <input asp-for="FirstName" class="form-control form-control-cinema" value="@Model.FirstName" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label small text-uppercase fw-semibold text-secondary">Last Name</label>
+                        <input asp-for="LastName" class="form-control form-control-cinema" value="@Model.LastName" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label small text-uppercase fw-semibold text-secondary">Email</label>
+                        <input asp-for="Email" class="form-control form-control-cinema" autocomplete="username" value="@Model.Email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProfilePicture" class="form-label small text-uppercase fw-semibold text-secondary">Profile Picture (optional)</label>
+                        <input asp-for="ProfilePicture" id="movieImagesInput" type="file"
+                               accept="image/gif, image/jpeg, image/png, image/jpg" class="form-control form-control-cinema" />
+                        <span asp-validation-for="ProfilePicture" class="text-danger small"></span>
+                    </div>
+                    <div id="movieImagesPreview" class="row g-2 mt-2"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top boder-secondary-subtle">
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-profile-delete w-90 py-2 text-uppercase fw-bold">Cancel</a>
+                        <button type="submit" class="btn btn-profile-edit w-90 py-2 text-uppercase fw-bold">
+                            Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
