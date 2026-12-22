@@ -9,14 +9,11 @@ namespace MovieHub.Core.Contracts
 {
     public interface IUserService
     {
-        Pager Pager { get; set; }
+        //Pager Pager { get; set; }
 
         Task UpdateUserAsync(UserViewModel viewModel);
         Task DeleteUserAsync(string? id);
         Task<UserViewModel> GetUserByIdAsync(string? id);
         Task<IEnumerable<UserViewModel>> GetAllUsersAsync();
-        Task<IEnumerable<MovieViewModel>> GetWatchedListAsync(int page, Guid? userId);
-        Task MarkMovieAsWatchedAsync(Guid? movieId, string? userId);
-        Task DeleteMovieFromWatchedAsync(Guid? movieId, string? userId);
     }
 }

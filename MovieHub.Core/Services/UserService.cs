@@ -18,18 +18,6 @@ namespace MovieHub.Core.Services
 
         public Pager Pager { get; set; } = null!;
 
-        public async Task DeleteMovieFromWatchedAsync(Guid? movieId, string? userId)
-        {
-            var movie = await this.dbContext.Watched_Movies.FindAsync(movieId, userId);
-
-            if (movie != null)
-            {
-                this.dbContext.Watched_Movies.Remove(movie);
-                await this.dbContext.SaveChangesAsync();
-            }
-            else { throw new NullReferenceException("Invalid Movie User relationship!"); }
-        }
-
         public async Task DeleteUserAsync(string? id)
         {
             User? user = await this.dbContext.Users.FindAsync(id);
@@ -45,7 +33,7 @@ namespace MovieHub.Core.Services
 
         public async Task<IEnumerable<UserViewModel>> GetAllUsersAsync()
         {
-            return await this.dbContext.Users.Select(user => new UserViewModel()
+            return await this.dbContext.Users.Where(u => u.UserName != "admin").Select(user => new UserViewModel()
             {
                 Id = user.Id,
                 FirstName = user.FirstName,
@@ -74,48 +62,6 @@ namespace MovieHub.Core.Services
             }
 
             throw new NullReferenceException("Invalid user ID");
-        }
-
-        public async Task<IEnumerable<MovieViewModel>> GetWatchedListAsync(int page, Guid? userId)
-        {
-            User? user = await this.dbContext.Users.FindAsync(userId);
-
-            if (user != null)
-            {
-                int totalItems = await this.dbContext.Watched_Movies.Where(u => u.UserId == user.Id).CountAsync();
-                this.Pager = new Pager(totalItems, page);
-                int skipItems = (page - 1) * this.Pager.PageSize;
-
-                return await this.dbContext.Watched_Movies.Where(u => u.UserId == user.Id)
-                    .Skip(skipItems).Take(this.Pager.PageSize)
-                    .Select(movie => new MovieViewModel()
-                    {
-                        Id = movie.MovieId,
-                        Title = movie.Movie!.Title,
-                        Rating = movie.Movie.AverageRanting,
-                        ThumbnailUrl = movie.Movie.PosterUrl,
-                        ReleaseDate = movie.Movie.ReleaseDate
-                    }).ToListAsync();
-            }
-
-            throw new NullReferenceException("Invalid user ID");
-        }
-
-        public async Task MarkMovieAsWatchedAsync(Guid? movieId, string? userId)
-        {
-            var movie = await this.dbContext.Movies.FindAsync(movieId);
-            User? user = await this.dbContext.Users.FindAsync(userId);
-
-            if (movie != null && user != null)
-            {
-                await this.dbContext.Watched_Movies.AddAsync(new()
-                {
-                    Movie = movie,
-                    User = user
-                });
-                await this.dbContext.SaveChangesAsync();
-            }
-            else { throw new NullReferenceException("Invalid Movie or User ID!"); }
         }
 
         public async Task UpdateUserAsync(UserViewModel viewModel)

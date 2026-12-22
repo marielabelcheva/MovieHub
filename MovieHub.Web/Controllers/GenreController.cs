@@ -1,12 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MovieHub.Core.Contracts;
+using MovieHub.Core.Services;
 
 namespace MovieHub.Web.Controllers
 {
-    public class GenreController : Controller
+    public class GenreController(IGenreService genreService) : Controller
     {
-        public IActionResult Index()
+        private readonly IGenreService genreService = genreService;
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var items = await this.genreService.GetAllGenresAsync();
+            return View(items);
         }
+
+        
     }
 }

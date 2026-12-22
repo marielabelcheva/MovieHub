@@ -98,7 +98,8 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var result = await this.userService.GetAllUsersAsync();
@@ -106,13 +107,53 @@ namespace MovieHub.Web.Controllers
             return View(result);
         }
 
-        [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Delete(string id)
         {
             await this.userService.DeleteUserAsync(id);
 
-            return RedirectToAction("Index");
+            TempData["SuccessMessage"] = "Profile successfully deleted.";
+            return this.User.IsInRole("Administrator") ? RedirectToAction("Index") : RedirectToAction("Index", "Home");
         }
+
+        [HttpGet]
+        //[Authorize]
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(string id)
+        {
+            var user = await this.userService.GetUserByIdAsync(id);
+
+            return View(user);
+        }
+
+        [HttpGet]
+        //[Authorize]
+        [AllowAnonymous]
+        public async Task<IActionResult> Update(string id)
+        {
+            var user = await this.userService.GetUserByIdAsync(id);
+
+            return View(user);
+        }
+
+        [HttpPost]
+        //[Authorize]
+        [AllowAnonymous]
+        public async Task<IActionResult> Update(UserViewModel viewModel)
+        {
+            try
+            {
+                await this.userService.UpdateUserAsync(viewModel);
+                TempData["SuccessMessage"] = "Account updated successfully";
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = ex.Message;
+            }
+
+            return RedirectToAction("Details", viewModel.Id);
+        }
+        //update password
     }
 }

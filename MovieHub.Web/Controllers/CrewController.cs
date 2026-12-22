@@ -39,14 +39,14 @@ namespace MovieHub.Web.Controllers
 
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public IActionResult Add()
         {
             return View();
         }
 
         [HttpPost]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<IActionResult> Add(CrewViewModel viewModel)
         {
             try { await this.crewService.AddCrewAsync(viewModel); }
@@ -56,7 +56,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<IActionResult> Delete(Guid? id)
         {
             try { await this.crewService.DeleteCrewAsync(id); }
@@ -66,7 +66,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<IActionResult> AddMovieCrew(Guid? movieId)
         {
             //TODO
@@ -74,7 +74,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<IActionResult> AddMovieCrew()
         {
             //TODO
@@ -82,7 +82,7 @@ namespace MovieHub.Web.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Administrator")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteMovieCrew()
         {
             //TODO

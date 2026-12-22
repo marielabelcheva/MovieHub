@@ -30,9 +30,12 @@
                         @if (!User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Home" asp-action="ContactUS">ContactUs</a>
+                                <a class="nav-link" asp-controller="Home" asp-action="ContactUS">Contact Us</a>
                             </li>
                         }
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Index">Users</a>
+                        </li>
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
@@ -54,6 +57,9 @@
             </form>
         </div>
     </header>
+    
+    <partial name="_TempDataAlerts" />
+
     <div class="container flex-grow-1 pb-5">
         <main role="main">
             @RenderBody()

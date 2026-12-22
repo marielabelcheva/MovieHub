@@ -64,9 +64,24 @@ namespace MovieHub.Web
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            //app.UseCores(); - predpazvane ot ataki; ako използвам примерно дизайн ор реакт приложение - задължително е да го има, за да се свържат приложенията
+
+            //app.UseAutentication()
+
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            //add custom routes here
+            //see info about regex in routes - it coud be useful
+
+            //minimal API - latest tendens
+            //app.MapGet(...)
+            //app.Post
+
+            //za smqna na route na controller ili action or controller
+            //atribut [Route("Custom")] na action
+            //nqma ogranichenie za route-ovete
 
             app.MapControllerRoute(
                 name: "default",
